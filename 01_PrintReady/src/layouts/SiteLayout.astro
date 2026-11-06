@@ -1,0 +1,44 @@
+---
+import '../styles/global.css';
+import { site } from '../config/site';
+import Icon from '../components/Icon.astro';
+interface Props { title: string; description?: string; noindex?: boolean }
+const { title, description = site.description, noindex = false } = Astro.props;
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+const path = Astro.url.pathname;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} | {site.name}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#f7f6f2" />
+    {(!canonical || noindex) && <meta name="robots" content="noindex, nofollow" />}
+    {canonical && <link rel="canonical" href={canonical} />}
+    <meta property="og:title" content={`${title} | ${site.name}`} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    {canonical && <meta property="og:url" content={canonical} />}
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header wrap">
+      <a class="brand" href="/" aria-label="PrintReady home"><Icon name="crop" size={27} /><span>PrintReady<span class="brand-dot">.</span></span></a>
+      <nav aria-label="Main navigation">
+        <a href="/tools/print-size/" aria-current={path.startsWith('/tools/') ? 'page' : undefined}>The tools</a>
+        <a href="/guides/" aria-current={path.startsWith('/guides/') ? 'page' : undefined}>Print notes</a>
+        <a class="nav-about" href="/about/" aria-current={path === '/about/' ? 'page' : undefined}>About</a>
+      </nav>
+      <span class="header-note"><span class="status-dot"></span> A little clarity before you print</span>
+    </header>
+    <main id="main"><slot /></main>
+    <footer class="site-footer wrap">
+      <div><a class="brand footer-brand" href="/">PrintReady<span class="brand-dot">.</span></a><p>Less guesswork. More making.</p></div>
+      <nav aria-label="Footer navigation"><a href="/privacy/">Privacy</a><a href="/disclosure/">Affiliate disclosure</a><a href="/about/">About</a></nav>
+      <span class="footer-credit">Made for the moments before print.</span>
+    </footer>
+  </body>
+</html>

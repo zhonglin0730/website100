@@ -1,0 +1,17 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import Icon from '../components/Icon.astro';
+import { tools } from '../config/site';
+---
+<SiteLayout title="A little clarity before you print">
+  <section class="hero wrap">
+    <div class="hero-copy"><p class="eyebrow"><span class="status-dot"></span> SMALL TOOLS. BETTER PRINT DECISIONS.</p><h1>Make something<br />worth <em>printing.</em></h1><p class="hero-intro">Your ideas deserve a good start. Get to know your image’s size and resolution before it becomes something you can hold.</p><a href="/tools/print-size/" class="button primary">Check your image <Icon /></a><p class="hero-reassurance"><Icon name="lock" size={14} /> Free to use. No account. Nothing uploaded.</p></div>
+    <div class="hero-art" aria-label="Illustration of an example art print with pixel dimensions">
+      <span class="art-note">FROM PIXELS TO PAPER</span><span class="art-tick art-tick-top">2,048 px</span>
+      <div class="art-print"><div class="artwork"><div class="art-sun"></div><div class="art-hill"></div><span>A LITTLE ROOM TO GROW</span></div><div class="print-caption"><span>THE EVERYDAY COLLECTION</span><span>No. 001</span></div></div>
+      <span class="art-tick art-tick-side">2,560 px</span><div class="art-result"><span class="art-result-icon"><Icon name="crop" size={23} /></span><div><strong>6.83 × 8.53 in</strong><span>At 300 PPI · synthetic example</span></div></div>
+    </div>
+  </section>
+  <section class="toolkit wrap" aria-labelledby="toolkit-title"><div class="section-heading"><div><p class="eyebrow">THE TOOLKIT</p><h2 id="toolkit-title">A small check goes a long way.</h2></div><p>One useful tool now.<br /> A few thoughtful additions ahead.</p></div><div class="tool-grid">{tools.map(tool => <article class:list={['tool-card', { 'tool-live': tool.state === 'live' }]}><div class="tool-card-top"><span class="tool-number">{tool.number}</span><span class:list={['tool-state', { available: tool.state === 'live' }]}>{tool.state === 'live' ? 'Ready to use' : 'In the works'}</span></div><h3>{tool.title}</h3><p>{tool.description}</p>{tool.state === 'live' ? <a href={tool.href} class="tool-link">Open checker <Icon /></a> : <span class="tool-planned">Planned for a later release</span>}</article>)}</div></section>
+  <section class="home-note wrap"><p class="eyebrow">A PRINT NOTE</p><div><h2>300 DPI isn’t the whole picture.</h2><p>A resolution label can’t create pixels. Learn how image dimensions, print size and PPI fit together, with one simple example.</p><a class="text-link" href="/guides/pixels-and-print-size/">Get to know your pixels <Icon size={18} /></a></div><span class="note-symbol" aria-hidden="true">px<br /><span>÷ inches</span></span></section>
+</SiteLayout>

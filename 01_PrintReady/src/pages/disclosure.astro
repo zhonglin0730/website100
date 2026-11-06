@@ -1,0 +1,5 @@
+---
+import ArticleLayout from '../layouts/ArticleLayout.astro';
+import { partners } from '../config/partners';
+---
+<ArticleLayout title="Affiliate disclosure" description="How commercial links are handled on PrintReady."><p>{partners.length === 0 ? 'This version has no active affiliate links or advertisements.' : 'Some links on this site are affiliate links. We may earn a commission when you make a qualifying purchase through them.'}</p><h2>Free tools come first</h2><p>All published tools are free. You do not need to register with a merchant, buy anything or follow a commercial link to see your results.</p><h2>How recommendations work</h2><p>If approved partner links are added, a disclosure will appear with the links. A recommendation does not guarantee a product’s suitability, print quality or eligibility for a commission. Always check the merchant’s current product requirements and terms.</p><p>Commercial relationships do not change the checker’s calculations. We do not certify designs or handle print orders.</p></ArticleLayout>

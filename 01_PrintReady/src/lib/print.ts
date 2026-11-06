@@ -1,0 +1,32 @@
+export type Unit = 'in' | 'cm';
+export type Dimensions = { width: number; height: number };
+export const REFERENCE_PPI = [300, 240, 150] as const;
+
+export function toInches(value: number, unit: Unit): number {
+  return unit === 'cm' ? value / 2.54 : value;
+}
+
+export function fromInches(value: number, unit: Unit): number {
+  return unit === 'cm' ? value * 2.54 : value;
+}
+
+// These pure calculations receive validated dimensions from the file boundary.
+export function sizeAtPpi(pixels: Dimensions, ppi: number, unit: Unit): Dimensions {
+  return { width: fromInches(pixels.width / ppi, unit), height: fromInches(pixels.height / ppi, unit) };
+}
+
+export function printAtWidth(pixels: Dimensions, width: number, unit: Unit) {
+  return { width, height: width * pixels.height / pixels.width, ppi: pixels.width / toInches(width, unit) };
+}
+
+export function readPrintWidth(raw: string): number | null {
+  if (raw.trim() === '') return null;
+  const value = Number(raw);
+  return Number.isFinite(value) && value >= 0.01 && value <= 10000 ? value : null;
+}
+
+export function describePpi(ppi: number) {
+  if (ppi >= 300) return { label: 'At least 300 PPI', detail: 'Meets this common pixel-density reference. Check the printer’s requirements and the original image quality.', level: 'high' };
+  if (ppi >= 150) return { label: 'Between 150 and 300 PPI', detail: 'Less detail per inch than the 300 PPI reference. Suitability depends on the material, print process and viewing distance.', level: 'medium' };
+  return { label: 'Below 150 PPI', detail: 'Pixels may be more visible at this size. Try a smaller print or an original image with more pixels.', level: 'low' };
+}

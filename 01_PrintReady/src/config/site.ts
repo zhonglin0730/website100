@@ -1,0 +1,13 @@
+export const site = {
+  name: 'PrintReady',
+  description: 'Free tools to understand your image before you print. Check pixel dimensions and calculate print sizes privately in your browser.',
+};
+
+export const tools = [
+  { title: 'Print size checker', description: 'Find the print size your pixels can support.', href: '/tools/print-size/', state: 'live', number: '01' },
+  { title: 'Crop & ratio preview', description: 'See what fits, and what gets cropped.', state: 'planned', number: '02' },
+  { title: 'Transparency & margins', description: 'Take a closer look at the edges of your PNG.', state: 'planned', number: '03' },
+] as const;
+
+// Only published routes belong in the sitemap. Planned tools have no public pages.
+export const publishedRoutes = ['/', '/tools/print-size/', '/guides/', '/guides/pixels-and-print-size/', '/about/', '/privacy/', '/disclosure/'];
