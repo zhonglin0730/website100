@@ -16,6 +16,7 @@ for (const filename of files) {
   if (filename.endsWith('.css')) cssBytes += data.length;
   if (!filename.endsWith('.html')) continue;
   const html = data.toString();
+  assert.ok(!html.includes('data-ad-preview'), 'Local advertisement previews must not be published');
   assert.ok(!/<script\b[^>]*src=["']https?:/i.test(html), 'No third-party scripts');
   assert.ok(!/<script\b(?![^>]*\bsrc=)[^>]*>/i.test(html), 'Scripts must be external for the CSP');
   assert.ok(!/<style\b/i.test(html), 'Styles must be external for the CSP');

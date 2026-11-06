@@ -29,9 +29,24 @@ npm run preview
 | 文件限制 | 最大 20 MiB、4000 万像素、单边 16000 px；UI 的 20 MB 指此限制 |
 | 内容 | 首页、工具页、一篇可复现教程、关于、隐私与联盟披露、404 |
 | SEO | 标题、描述、canonical、Open Graph、robots、sitemap；未配置域名时禁止索引 |
-| 商业模块 | `src/config/partners.ts` 默认空列表；批准后才填真实推荐链接 |
+| 商业模块 | 联盟列表默认空；教程末尾预留广告组件，未填入内容时不占位 |
 
-裁切预览、透明边距检测、批处理、报告下载尚未实现。当前不含账户、支付、数据库、后台服务、AI API、广告或第三方统计。
+裁切预览、透明边距检测、批处理、报告下载尚未实现。当前不含账户、支付、数据库、后台服务、AI API、真实广告或第三方统计。
+
+## 广告位预览
+
+原创教程通过 frontmatter 的 `adPlacement: article-end` 选择正文末尾广告位。`src/components/AdSlot.astro` 使用默认插槽承载未来广告内容；插槽为空时不生成容器，也不留下空白。
+
+本地查看预留版式（PowerShell）：
+
+```powershell
+$env:PRINTREADY_AD_PREVIEW = 'true'
+npm run dev
+```
+
+打开 `/guides/pixels-and-print-size/` 并滚动到文末。示意内容明确标注为预览，没有广告请求或可点击的虚构广告。结束后用 `Remove-Item Env:PRINTREADY_AD_PREVIEW` 关闭预览。
+
+该预览只在开发环境显示，即使带着此变量执行生产构建也不会发布示意广告。首页、工具、目录及法律说明页均没有预留位。现有 CSP 和禁止第三方脚本的构建检查保持有效；真正接入广告供应商时，仍需按内容页调整策略、隐私说明及验证范围。
 
 ## 发布配置
 

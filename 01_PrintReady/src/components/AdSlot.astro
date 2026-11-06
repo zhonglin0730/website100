@@ -1,0 +1,86 @@
+---
+// Empty placements render nothing. Preview creatives are local development only.
+const preview = import.meta.env.DEV && import.meta.env.PRINTREADY_AD_PREVIEW === 'true';
+const hasCreative = Astro.slots.has('default');
+---
+{(hasCreative || preview) && (
+  <aside class="ad-slot" aria-label="Advertisement" data-ad-slot="article-end" data-ad-preview={preview || undefined}>
+    <div class="ad-slot-label">
+      <span>Advertisement</span>
+      {preview && <span>Layout preview</span>}
+    </div>
+    <div class:list={['ad-slot-frame', { 'ad-slot-frame-preview': preview }]}>
+      {hasCreative ? <slot /> : (
+        <div class="ad-slot-sample">
+          <p class="ad-slot-title">A little room for a print partner.</p>
+          <p class="ad-slot-caption">Preview only. No live advertisement.</p>
+        </div>
+      )}
+    </div>
+  </aside>
+)}
+
+<style>
+  .ad-slot {
+    margin-top:48px;
+    padding-top:16px;
+    border-top:1px solid var(--line);
+    break-inside:avoid;
+  }
+  .ad-slot-label {
+    display:flex;
+    justify-content:space-between;
+    gap:16px;
+    color:var(--muted);
+    font-size:10px;
+    line-height:1.5;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+  }
+  .ad-slot-frame {
+    display:grid;
+    place-items:center;
+    width:100%;
+    max-width:728px;
+    min-height:100px;
+    margin:14px auto 0;
+  }
+  .ad-slot-frame-preview {
+    background:color-mix(in srgb,var(--sand) 35%,var(--paper));
+    border-radius:4px;
+  }
+  .ad-slot-sample {
+    padding:20px;
+    text-align:center;
+  }
+  .ad-slot-title {
+    color:var(--ink);
+    font-family:var(--font-serif);
+    font-size:22px;
+    line-height:1.3;
+    letter-spacing:-.02em;
+  }
+  .ad-slot-caption {
+    margin-top:5px;
+    color:var(--muted);
+    font-size:11px;
+    line-height:1.5;
+  }
+  @media(max-width:767px) {
+    .ad-slot {
+      margin-top:36px;
+    }
+    .ad-slot-frame {
+      min-height:120px;
+    }
+    .ad-slot-title {
+      max-width:240px;
+      font-size:21px;
+    }
+  }
+  @media print {
+    .ad-slot {
+      display:none;
+    }
+  }
+</style>
