@@ -1,0 +1,1 @@
+export function matches(game,filters){return (!filters.players||(filters.players>=game.min&&filters.players<=game.max))&&(!filters.time||game.time<=filters.time)&&(filters.kind==='all'||filters.kind===game.kind)&&game.name.toLowerCase().includes(filters.query.trim().toLowerCase())&&(!filters.savedOnly||filters.saved.includes(game.id));}

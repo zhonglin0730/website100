@@ -1,0 +1,6 @@
+import {lightMatch} from './logic.mjs';import {readLocal,writeLocal} from './utils.mjs';
+const cards=[...document.querySelectorAll('.herb-card')],checks=[...document.querySelectorAll('[data-check]')],ids=checks.map(c=>c.dataset.check),KEY='windowherbs-observation-v1',status=document.querySelector('#check-status');
+let saved=readLocal(KEY,v=>Array.isArray(v)&&v.every(x=>ids.includes(x)),[]);checks.forEach(c=>c.checked=saved.includes(c.dataset.check));
+document.querySelector('#light').addEventListener('change',e=>{cards.forEach(c=>c.hidden=!lightMatch(c.dataset.light,e.target.value));const n=cards.filter(c=>!c.hidden).length;document.querySelector('#herb-status').textContent=n+' herbs to explore';document.querySelector('#herb-empty').hidden=n>0;});
+checks.forEach(c=>c.addEventListener('change',()=>{saved=checks.filter(x=>x.checked).map(x=>x.dataset.check);status.textContent=saved.length+' of 4 observations checked. Saved on this browser.';writeLocal(KEY,saved,status);}));
+document.querySelector('#reset-checklist').addEventListener('click',()=>{saved=[];checks.forEach(c=>c.checked=false);try{localStorage.removeItem(KEY);status.textContent='Checklist reset for your next observation.';}catch{status.textContent='Checklist reset for this visit. Browser storage is unavailable.';}});

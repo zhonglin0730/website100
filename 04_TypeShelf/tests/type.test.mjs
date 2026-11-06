@@ -1,0 +1,3 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {fontCss,sampleText} from '../src/assets/logic.mjs';
+test('CSS preserves fallback order and quoted family names',()=>{const css=fontCss('"Times New Roman", serif','Arial, sans-serif');assert.ok(css.includes('font-family: "Times New Roman", serif;'));assert.ok(css.includes('font-family: Arial, sans-serif;'));});
+test('a blank specimen stays visible and input length is bounded',()=>{assert.equal(sampleText('  '),'Your words belong here.');assert.equal(sampleText('x'.repeat(121)).length,120);assert.equal(sampleText('<img>'),'<img>');});

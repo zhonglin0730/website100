@@ -1,0 +1,4 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {patterns} from '../src/assets/patterns.mjs';import {fabricSize,motifSvg} from '../src/assets/logic.mjs';
+test('every original motif is a valid 16-square chart',()=>{assert.equal(patterns.length,6);assert.equal(new Set(patterns.map(p=>p.id)).size,6);for(const p of patterns){assert.equal(p.rows.length,16);assert.ok(p.rows.every(r=>/^[0-3]{16}$/.test(r)));assert.ok(p.rows.some(r=>/[1-3]/.test(r)));}});
+test('allowance is added on both sides, not once',()=>{const s=fabricSize(16,32,16,4);assert.equal(s.width,2.54);assert.equal(s.height,5.08);assert.equal(s.cutWidth,10.54);assert.equal(s.cutHeight,13.08);});
+test('download carries symbols and a palette legend',()=>{const svg=motifSvg(patterns[0],'garden',true);assert.ok(svg.includes('A #667b46'));assert.ok(svg.includes('B #a4ad65'));assert.ok(svg.includes('personal use'));});

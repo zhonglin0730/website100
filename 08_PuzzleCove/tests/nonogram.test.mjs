@@ -1,0 +1,5 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {boards} from '../src/assets/boards.mjs';import {runs,clues,solution,progress,dailyIndex,countSolutions} from '../src/assets/logic.mjs';
+test('clues preserve separated runs and empty lines',()=>{assert.deepEqual(runs([1,1,0,1,0]),[2,1]);assert.deepEqual(runs([0,0,0]),[0]);});
+test('each published board has exactly one solution',()=>{for(const board of boards)assert.equal(countSolutions(board),1,board.id+' must have a unique solution');});
+test('completion requires the filled image, not crosses on every blank',()=>{const answer=solution(boards[0]);assert.equal(progress(answer,answer).complete,true);const incorrect=[...answer];incorrect[0]=1;assert.equal(progress(incorrect,answer).complete,false);assert.equal(progress(incorrect,answer).wrong,1);});
+test('daily selection follows UTC date, not local hour',()=>{assert.equal(dailyIndex(new Date('2026-11-06T00:00:00Z'),8),dailyIndex(new Date('2026-11-06T23:59:59Z'),8));assert.notEqual(dailyIndex(new Date('2026-11-06T23:59:59Z'),8),dailyIndex(new Date('2026-11-07T00:00:00Z'),8));});
