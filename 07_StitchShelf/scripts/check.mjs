@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import {readFile,readdir,stat} from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {checkScripts} from './page-checks.mjs';
 const root=path.resolve(fileURLToPath(new URL('..',import.meta.url)));
 const dist=path.join(root,'dist'),all=[];
 async function walk(dir){for(const e of await readdir(dir,{withFileTypes:true})){const p=path.join(dir,e.name);e.isDirectory()?await walk(p):all.push(p);}}
@@ -16,8 +17,8 @@ for(const file of all){
   const text=await readFile(file,'utf8');
   assert.match(text,/<html lang="en">/);assert.match(text,/<meta name="viewport"/);
   assert.equal((text.match(/<h1(?:\s|>)/g)||[]).length,1,'Each page needs one h1: '+file);
-  assert.ok(!/__SEO__|__DISCLOSURE__|TODO|Lorem ipsum/.test(text),'Unresolved placeholder: '+file);
-  assert.ok(!/<script(?![^>]*\bsrc=)[^>]*>[\s\S]*?<\/script>/i.test(text),'Inline script: '+file);
+  assert.ok(!/__[A-Za-z][A-Za-z0-9_:.-]*__|TODO|Lorem ipsum/.test(text),'Unresolved placeholder: '+file);
+  checkScripts(text,file);
   const ids=[...text.matchAll(/\bid="([^"]+)"/g)].map(x=>x[1]);
   assert.equal(new Set(ids).size,ids.length,'Duplicate IDs: '+file);
   for(const match of text.matchAll(/\b(?:href|src)="([^"]+)"/g)){

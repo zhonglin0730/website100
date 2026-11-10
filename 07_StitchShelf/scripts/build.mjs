@@ -1,6 +1,7 @@
 import {readFile,writeFile,mkdir,readdir,rm,copyFile} from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {injectNeedlepoint,needlepointPatterns,needlepointSvg} from './needlepoint-pages.mjs';
 const root=path.resolve(fileURLToPath(new URL('..',import.meta.url)));
 const source=path.join(root,'src'), output=path.join(root,'dist');
 if(path.dirname(output)!==root || path.basename(output)!=='dist') throw Error('Unexpected build destination');
@@ -22,8 +23,26 @@ async function walk(dir,rel=''){
     if(entry.isDirectory()){await mkdir(to,{recursive:true});await walk(from,next);continue;}
     if(entry.name.endsWith('.html')){
       const route='/'+next.replaceAll('\\','/').replace(/index\.html$/,'');
-      let page=await readFile(from,'utf8');
+      let page=injectNeedlepoint(await readFile(from,'utf8'));
+      const title=page.match(/<title>(.*?)<\/title>/s)?.[1]||config.name;
+      const description=page.match(/<meta name="description" content="([^"]*)"/)?.[1]||config.description;
+      const headline=page.match(/<h1[^>]*>(.*?)<\/h1>/s)?.[1].replace(/<[^>]+>/g,'').trim()||title;
+      const decode=s=>s.replaceAll('&amp;','&').replaceAll('&quot;','"').replaceAll('&#39;',"'");
+      const isArticle=route.startsWith('/guides/'),isPattern=needlepointPatterns.some(p=>route==='/needlepoint/'+p.id+'/');
+      const social='<meta property="og:title" content="'+esc(decode(title))+'"><meta property="og:description" content="'+esc(decode(description))+'"><meta property="og:type" content="'+(isArticle?'article':'website')+'">'+(origin?'<meta property="og:url" content="'+esc(origin+route)+'">':'')+'<meta name="twitter:card" content="summary"><meta name="twitter:title" content="'+esc(decode(title))+'"><meta name="twitter:description" content="'+esc(decode(description))+'">';
+      const absolute=r=>origin+r;
+      const schema=[];
+      if(origin&&entry.name!=='404.html'){
+        if(route==='/')schema.push({'@type':'WebSite',name:config.name,url:absolute('/'),description:config.description,inLanguage:'en'});
+        if(isArticle||isPattern){
+          schema.push({'@type':isArticle?'Article':'CreativeWork',name:decode(headline),...(isArticle?{headline:decode(headline)}:{}),description:decode(description),url:absolute(route),inLanguage:'en',author:{'@type':'Organization',name:config.name}});
+          const crumbs=[['Home','/'],...(isPattern?[['Needlepoint','/needlepoint/']]:[]),[decode(headline),route]];
+          schema.push({'@type':'BreadcrumbList',itemListElement:crumbs.map(([name,url],i)=>({'@type':'ListItem',position:i+1,name,item:absolute(url)}))});
+        }
+      }
+      const jsonld=schema.length?'<script type="application/ld+json">'+JSON.stringify({'@context':'https://schema.org','@graph':schema}).replaceAll('<','\\u003c')+'</script>':'';
       page=page.replaceAll('__SEO__',origin&&entry.name!=='404.html'?'<link rel="canonical" href="'+esc(origin+route)+'"><meta name="robots" content="index,follow">':'<meta name="robots" content="noindex,nofollow">')
+        .replace('</head>',social+jsonld+'</head>')
         .replaceAll('<template data-recommendations></template>',promotion)
         .replaceAll('__DISCLOSURE__',links.length?'Some links on this website are commercial recommendations. We may earn a commission from qualifying purchases through links marked as commercial.':'This version has no commissioned links or paid placements. Ordinary reference links are not paid recommendations.');
       await writeFile(to,page);if(entry.name!=='404.html') routes.push(route);
@@ -31,6 +50,8 @@ async function walk(dir,rel=''){
   }
 }
 await walk(source);
+await mkdir(path.join(output,'assets/charts'),{recursive:true});
+for(const pattern of needlepointPatterns)await writeFile(path.join(output,'assets/charts',pattern.id+'.svg'),needlepointSvg(pattern,true));
 await writeFile(path.join(output,'robots.txt'),origin?'User-agent: *\nAllow: /\nSitemap: '+origin+'/sitemap.xml\n':'User-agent: *\nDisallow: /\n');
 await writeFile(path.join(output,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+(origin?routes.map(r=>'<url><loc>'+esc(origin+r)+'</loc></url>').join(''):'')+'</urlset>');
 console.log(config.name+': '+routes.length+' pages built'+(origin?' for '+origin:' (noindex preview)'));
