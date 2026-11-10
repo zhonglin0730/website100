@@ -1,0 +1,118 @@
+<section id="resolution-checker" class="resolution-checker" aria-labelledby="resolution-heading">
+  <h2 id="resolution-heading">Check pixels against a print size</h2>
+  <p>Enter the saved file’s pixel dimensions. Match the print orientation to the photo; presets put the shorter edge first.</p>
+  <form novalidate>
+    <fieldset>
+      <legend>Photo pixels</legend>
+      <div class="resolution-fields">
+        <label>Pixel width<input name="pixel-width" type="number" inputmode="numeric" min="1" max="1000000" step="1" value="1080" required aria-describedby="resolution-error" /></label>
+        <label>Pixel height<input name="pixel-height" type="number" inputmode="numeric" min="1" max="1000000" step="1" value="1440" required aria-describedby="resolution-error" /></label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Print size</legend>
+      <div class="resolution-presets" aria-label="Print size presets in inches">
+        {[['4', '6'], ['5', '7'], ['8', '10'], ['11', '14']].map(([width, height]) => (
+          <button type="button" data-size={`${width},${height}`}>{width} × {height} in</button>
+        ))}
+      </div>
+      <div class="resolution-fields">
+        <label>Print width<input name="print-width" type="number" inputmode="decimal" min="0.01" max="10000" step="any" value="4" required aria-describedby="resolution-error" /></label>
+        <label>Print height<input name="print-height" type="number" inputmode="decimal" min="0.01" max="10000" step="any" value="6" required aria-describedby="resolution-error" /></label>
+        <label>Unit<select name="unit"><option value="in">inches (in)</option><option value="cm">centimetres (cm)</option></select></label>
+      </div>
+      <button type="button" class="text-button" data-swap>Swap print orientation</button>
+    </fieldset>
+    <button type="submit" class="button primary">Calculate PPI</button>
+  </form>
+  <div aria-live="polite" aria-atomic="true">
+    <p id="resolution-error" class="error-message" hidden></p>
+    <div data-cover-result hidden>
+      <div class="ppi-result"><div><span class="eyebrow">AFTER COVER-CROP</span><p><strong data-cover-ppi></strong> PPI</p></div></div>
+      <p data-cover-pixels></p>
+      <p><strong data-cover-band></strong> <span data-cover-detail></span></p>
+    </div>
+  </div>
+  <p class="field-hint">Assumes the lab fills the paper and crops overflow, with no extra zoom. Crop edges and PPI are shown to two decimals when needed. This calculates density; it does not assess blur or compression.</p>
+  <p>These 300 / 150 PPI bands are generic planning references, <strong>not a prediction of any specific store’s warning</strong>. Store rules differ: see the <a href="/guides/walgreens-cvs-costco-print-resolution/">published official figures</a>. To check a real file privately in your browser, use the <a href="/tools/print-size/">print size checker</a>.</p>
+  <noscript><p>This numeric checker needs JavaScript. Divide retained pixels by print inches, or use the worked examples in our <a href="/guides/instagram-whatsapp-screenshot-print-size/">compressed-photo guide</a>.</p></noscript>
+</section>
+
+<script>
+  import { describePpi, fromInches, printWithCoverCrop, readPrintWidth, toInches, type Unit } from '../lib/print';
+
+  const checker = document.querySelector<HTMLElement>('.resolution-checker')!;
+  const form = checker.querySelector('form')!;
+  const input = (name: string) => form.elements.namedItem(name) as HTMLInputElement;
+  const unitSelect = form.elements.namedItem('unit') as HTMLSelectElement;
+  const error = checker.querySelector<HTMLElement>('#resolution-error')!;
+  const result = checker.querySelector<HTMLElement>('[data-cover-result]')!;
+  let unit: Unit = 'in';
+  const format = (value: number) => value.toLocaleString('en-US', { maximumFractionDigits: 2 });
+
+  function calculate() {
+    const pixelFields = [input('pixel-width'), input('pixel-height')];
+    const printFields = [input('print-width'), input('print-height')];
+    const pixels = pixelFields.map(field => Number(field.value));
+    const sizes = printFields.map(field => readPrintWidth(field.value));
+    const invalidPixels = pixels.map(value => !Number.isSafeInteger(value) || value < 1 || value > 1000000);
+    pixelFields.forEach((field, index) => field.setAttribute('aria-invalid', String(invalidPixels[index])));
+    printFields.forEach((field, index) => field.setAttribute('aria-invalid', String(sizes[index] === null)));
+    const invalid = invalidPixels.some(Boolean) || sizes.some(value => value === null);
+    error.hidden = !invalid;
+    result.hidden = invalid;
+    if (invalid) {
+      error.textContent = 'Enter whole pixel dimensions from 1 to 1,000,000 and print dimensions from 0.01 to 10,000. Clear or invalid fields have no result.';
+      return;
+    }
+    const crop = printWithCoverCrop({ width: pixels[0]!, height: pixels[1]! }, { width: sizes[0]!, height: sizes[1]! }, unit);
+    const band = describePpi(crop.ppi);
+    checker.querySelector('[data-cover-ppi]')!.textContent = format(crop.ppi);
+    checker.querySelector('[data-cover-pixels]')!.textContent = `${crop.cropped ? 'Crop needed' : 'No crop needed'}: ${format(crop.usedPixels.width)} × ${format(crop.usedPixels.height)} pixels used (width × height).`;
+    checker.querySelector('[data-cover-band]')!.textContent = band.label + '.';
+    checker.querySelector('[data-cover-detail]')!.textContent = band.detail;
+  }
+
+  form.addEventListener('submit', event => { event.preventDefault(); calculate(); });
+  form.addEventListener('input', event => { if (event.target !== unitSelect) calculate(); });
+  unitSelect.addEventListener('change', () => {
+    const next = unitSelect.value as Unit;
+    for (const name of ['print-width', 'print-height']) {
+      const field = input(name);
+      const value = readPrintWidth(field.value);
+      if (value !== null) field.value = String(Number(fromInches(toInches(value, unit), next).toFixed(8)));
+    }
+    unit = next;
+    calculate();
+  });
+  checker.querySelectorAll<HTMLButtonElement>('[data-size]').forEach(button => {
+    button.addEventListener('click', () => {
+      const [width, height] = button.dataset.size!.split(',').map(Number);
+      input('print-width').value = String(fromInches(width!, unit));
+      input('print-height').value = String(fromInches(height!, unit));
+      calculate();
+    });
+  });
+  checker.querySelector('[data-swap]')!.addEventListener('click', () => {
+    const width = input('print-width');
+    const height = input('print-height');
+    [width.value, height.value] = [height.value, width.value];
+    calculate();
+  });
+  calculate();
+</script>
+
+<style>
+  .resolution-checker { margin-block:32px; padding:24px; border:1px solid var(--line); border-radius:var(--radius); background:var(--white); }
+  .resolution-checker h2 { margin-top:0; }
+  fieldset { min-width:0; border:0; padding:0; margin:20px 0; }
+  legend { font-weight:600; color:var(--ink); }
+  .resolution-fields { display:flex; flex-wrap:wrap; gap:12px; }
+  label { flex:1 1 150px; min-width:0; font-size:14px; }
+  input, select { display:block; width:100%; min-height:44px; padding:8px; border:1px solid var(--line); border-radius:6px; background:var(--paper); color:var(--ink); font:inherit; }
+  [aria-invalid="true"] { border-color:var(--error); }
+  .resolution-presets { display:flex; flex-wrap:wrap; gap:8px; margin-block:8px 16px; }
+  .resolution-presets button { min-height:44px; padding:6px 12px; background:var(--green-light); border:1px solid var(--line); border-radius:6px; }
+  .resolution-checker .ppi-result { margin-top:24px; }
+  @media(max-width:767px) { .resolution-checker { padding:16px; } }
+</style>

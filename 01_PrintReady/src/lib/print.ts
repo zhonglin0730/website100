@@ -10,13 +10,27 @@ export function fromInches(value: number, unit: Unit): number {
   return unit === 'cm' ? value * 2.54 : value;
 }
 
-// These pure calculations receive validated dimensions from the file boundary.
+// These pure calculations receive validated dimensions from their input boundary.
 export function sizeAtPpi(pixels: Dimensions, ppi: number, unit: Unit): Dimensions {
   return { width: fromInches(pixels.width / ppi, unit), height: fromInches(pixels.height / ppi, unit) };
 }
 
 export function printAtWidth(pixels: Dimensions, width: number, unit: Unit) {
   return { width, height: width * pixels.height / pixels.width, ppi: pixels.width / toInches(width, unit) };
+}
+
+// Geometric cover-crop, without resampling or rounding away fractional edges.
+export function printWithCoverCrop(pixels: Dimensions, print: Dimensions, unit: Unit) {
+  const ratio = print.width / print.height;
+  const usedPixels = {
+    width: Math.min(pixels.width, pixels.height * ratio),
+    height: Math.min(pixels.height, pixels.width / ratio),
+  };
+  return {
+    usedPixels,
+    cropped: Math.abs(pixels.width / pixels.height - ratio) > 1e-10,
+    ppi: printAtWidth(usedPixels, print.width, unit).ppi,
+  };
 }
 
 export function readPrintWidth(raw: string): number | null {

@@ -41,6 +41,8 @@ PPI describes image pixels per printed inch. DPI can describe a printer’s dots
 
 ## What the numbers cannot tell you
 
+For a saved social or chat copy, inspect the actual file using the [compressed-photo guide](/guides/instagram-whatsapp-screenshot-print-size/). If the lab displays a warning, the [low-resolution warning guide](/guides/low-resolution-warning-photo-print/) explains the next checks.
+
 Pixel density alone cannot guarantee a good print. Original sharpness, compression, colour handling, print process, material and viewing distance all affect the result. A large blurry image can still have a high pixel count.
 
 Treat the reference rows as calculation examples. Check your specific product’s file instructions and use a proof or sample when appropriate. We have not performed physical print tests for this note.

@@ -41,6 +41,8 @@ For edge-to-edge products, use the provider's bleed template and safe area instr
 
 ## Check your exported crop
 
+For a calculation with both print edges, use the [numeric cover-crop checker](/guides/low-resolution-warning-photo-print/#resolution-checker). Its planning bands are separate from the [published retail lab minimums](/guides/walgreens-cvs-costco-print-resolution/).
+
 Crop a copy to the chosen ratio, export it, and open that file in the [print size checker](/tools/print-size/). Enter the intended width in the same orientation as the file and confirm the calculated height. The checker preserves the image's existing ratio, so it cannot preview a new frame crop for you.
 
 If you are still choosing a resolution reference, read [how much PPI a photo needs](/guides/photo-print-ppi/) before treating a table entry as a quality target.

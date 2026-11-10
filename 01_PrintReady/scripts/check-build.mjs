@@ -101,13 +101,15 @@ for (const filename of files) {
 const sitemap = await readFile(path.join(root, 'sitemap.xml'), 'utf8');
 const locations = [...sitemap.matchAll(/<loc>([^<]*)<\/loc>/g)].map(match => match[1]);
 assert.deepEqual(locations, siteUrl ? publishedRoutes.map(route => new URL(route, siteUrl).href) : [], 'Sitemap must match published routes only when SITE_URL is set');
-const guideFiles = (await readdir('src/pages/guides')).filter(file => file.endsWith('.md'));
-assert.equal(guideFiles.length, 4, 'Keep the existing guide and exactly three new guides');
+const guideFiles = (await readdir('src/pages/guides')).filter(file => /\.(md|astro)$/.test(file) && file !== 'index.astro');
+const guideRoutes = guideFiles.map(guide => `/guides/${guide.replace(/\.(md|astro)$/, '')}/`);
+assert.deepEqual([...publishedRoutes.filter(route => route.startsWith('/guides/') && route !== '/guides/')].sort(), [...guideRoutes].sort(), 'Published guides and source pages must match');
 const guideIndex = await readFile(path.join(root, 'guides/index.html'), 'utf8');
-for (const guide of guideFiles) {
-  const route = `/guides/${guide.replace(/\.md$/, '')}/`;
+for (const route of guideRoutes) {
   assert.ok(publishedRoutes.includes(route), `Guide missing from publishedRoutes: ${route}`);
   assert.ok(guideIndex.includes(`href="${route}"`), `Guide missing from index: ${route}`);
+  assert.ok(files.includes(path.join(root, route, 'index.html')), `Guide missing from build: ${route}`);
+  if (siteUrl) assert.ok(locations.includes(new URL(route, siteUrl).href), `Guide missing from sitemap: ${route}`);
 }
 const sharePng = await readFile(path.join(root, 'social/printready.png'));
 assert.equal(sharePng.subarray(0, 8).toString('hex'), '89504e470d0a1a0a');

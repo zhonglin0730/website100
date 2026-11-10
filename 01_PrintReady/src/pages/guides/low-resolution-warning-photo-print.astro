@@ -1,0 +1,44 @@
+---
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+import ResolutionChecker from '../../components/ResolutionChecker.astro';
+
+export const frontmatter = {
+  title: 'Low resolution warning on a photo print: what to fix',
+  description: 'Resolve a Walgreens or CVS low resolution warning, check PPI after cropping, and understand why a store minimum is not a sharpness guarantee.',
+  datePublished: '2026-11-10',
+  dateModified: '2026-11-10',
+  adPlacement: 'article-end' as const,
+};
+---
+<ArticleLayout title={frontmatter.title} description={frontmatter.description} frontmatter={frontmatter}>
+  <p>A <strong>low resolution warning on a photo print</strong> usually means the lab thinks your file has too few pixels for the selected size. Before replacing the photo, check whether you selected a small shared copy or zoomed into it in the order editor. Both can leave much less detail than the original camera file.</p>
+  <p>A warning is not a guarantee of a bad print. Clearing a warning is not a guarantee of a sharp print, either: a large file can still contain missed focus, motion blur or compression damage.</p>
+
+  <h2>Why the same photo can trigger a warning today</h2>
+  <ul>
+    <li><strong>A larger product spreads the pixels farther apart.</strong> A file that was adequate for a small print can be visibly coarse on a larger sheet.</li>
+    <li><strong>Crop and zoom discard pixels.</strong> Filling a frame with one face uses only part of the file. A paper shape that differs from the photo also removes some pixels.</li>
+    <li><strong>The saved copy may be smaller.</strong> A chat attachment, social download or screenshot of the photo can differ from the original. See <a href="/guides/instagram-whatsapp-screenshot-print-size/">screenshots, Instagram and chat-app photos</a> before judging the camera file.</li>
+  </ul>
+  <p>The useful measurement is effective pixels per printed inch after cropping, not the DPI tag in file properties. Our <a href="/guides/photo-print-ppi/">photo-print PPI guide</a> explains that distinction.</p>
+
+  <h2>What to do before ordering</h2>
+  <ol>
+    <li><strong>Find the original.</strong> Use the camera roll or computer file. Ask the sender for the original file instead of using a chat/social download or a screenshot of the photo.</li>
+    <li><strong>Reset unnecessary crop or zoom in the lab editor.</strong> Check that the frame includes what you intend to print. If the lab offers a fit-with-borders option, it may preserve the whole image; inspect the preview before selecting it.</li>
+    <li><strong>Try a smaller print size.</strong> Compare the actual saved pixels with both print edges using the checker below. It assumes a fill-paper crop without extra zoom.</li>
+    <li><strong>Inspect the photo itself.</strong> Check important faces and fine detail for blur or blocky edges. For an important enlargement, order a small proof or test section at the final scale.</li>
+  </ol>
+
+  <ResolutionChecker />
+
+  <h2>Walgreens / CVS low resolution: minimum does not mean recommended</h2>
+  <p>Walgreens’ consumer FAQ recommends <strong>at least 200 PPI</strong> and also describes its upload recommendation as <strong>200–300 DPI</strong>. The same FAQ lists a <strong>540 × 360 pixel minimum for a 4 × 6 inch print</strong>. Checked November 2026; the official page was published/updated October 16, 2026. <a href="https://wagcco.my.site.com/pkb2/articles/en_US/Information/Photo-Resolution-FAQs-2-0">Source: Walgreens Photo Resolution FAQs</a>.</p>
+  <p>That minimum works out to just <strong>90 PPI</strong>: 540 ÷ 6 = 90 and 360 ÷ 4 = 90. This is arithmetic from the published table, not a newly inferred warning threshold. It is much lower than the FAQ’s quality recommendation. Checked November 2026. <a href="https://wagcco.my.site.com/pkb2/articles/en_US/Information/Photo-Resolution-FAQs-2-0">Source: Walgreens’ minimum table and recommendation</a>.</p>
+  <p>CVS publishes the same standard-print minimums as Walgreens: <strong>4 × 6: 540 × 360; 5 × 7: 630 × 450; 8 × 10: 900 × 720 pixels</strong>. Checked November 2026. The CVS page says “Updated September 02, 2016,” so its public guidance may be stale. <a href="https://cvsphoto.zendesk.com/hc/en-us/articles/226531528-Photo-resolution-tips">Source: CVS Photo resolution tips</a>; <a href="https://wagcco.my.site.com/pkb2/articles/en_US/Information/Photo-Resolution-FAQs-2-0">Walgreens table for comparison</a>.</p>
+  <p>Both stores say they check resolution before ordering. Their public tables should not be treated as a complete description of every product editor’s warning logic. A file accepted without a warning can still make a soft print. See the <a href="/guides/walgreens-cvs-costco-print-resolution/">Walgreens, CVS, Costco and Walmart comparison</a> for the official figures, warning notes and source dates.</p>
+
+  <h2>Check the file you will actually send</h2>
+  <p>The numeric checker cannot tell whether the pixels contain real detail. Open the final saved copy in the <a href="/tools/print-size/">print size checker</a> to read its dimensions locally; images stay in your browser. For a different paper shape, check the crop in the lab preview too.</p>
+  <p>Use the <a href="/guides/print-size-pixel-dimensions/">common print-size pixel table</a> to plan another size. The <a href="/guides/phone-photo-print-size/">phone-photo crop examples</a> show why a different frame loses pixels, and <a href="/guides/pixels-and-print-size/">pixels and print size</a> walks through a single-file calculation.</p>
+</ArticleLayout>

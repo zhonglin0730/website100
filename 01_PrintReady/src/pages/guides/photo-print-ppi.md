@@ -39,6 +39,8 @@ Use the actual exported pixel dimensions in the [PrintReady print size checker](
 
 ## Check the version you will send
 
+If an order editor flags your file, use the [low-resolution warning guide and crop-aware checker](/guides/low-resolution-warning-photo-print/). The [retail lab comparison](/guides/walgreens-cvs-costco-print-resolution/) separates published minimums from quality recommendations.
+
 An original photo and a messaging-app copy may have different dimensions. Check the final copy after any crop, edit or export. Increasing its pixel count by resampling can satisfy a file-dimension rule without restoring detail that the camera never captured.
 
 For a quick lookup of standard frame sizes, use the [print-size pixel table](/guides/print-size-pixel-dimensions/). For a first calculation with a single image, the [existing worked example](/guides/pixels-and-print-size/) shows the arithmetic step by step.

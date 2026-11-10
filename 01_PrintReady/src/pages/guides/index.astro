@@ -1,8 +1,9 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import Icon from '../../components/Icon.astro';
-import type { MarkdownInstance } from 'astro';
-const guides = Object.values(import.meta.glob<MarkdownInstance<{ title: string; description: string; datePublished: string }>>('./*.md', { eager: true }))
+type GuideModule = { frontmatter: { title: string; description: string; datePublished: string } };
+const guides = Object.entries(import.meta.glob<GuideModule>(['./*.md', './*.astro', '!./index.astro'], { eager: true }))
+  .map(([file, guide]) => ({ frontmatter: guide.frontmatter, url: `/guides/${file.replace(/^\.\//, '').replace(/\.(md|astro)$/, '')}/` }))
   .sort((a, b) => b.frontmatter.datePublished.localeCompare(a.frontmatter.datePublished) || a.frontmatter.title.localeCompare(b.frontmatter.title));
 ---
 <SiteLayout title="Print notes">

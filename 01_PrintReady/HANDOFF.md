@@ -12,7 +12,10 @@
 - 未设置真实 `SITE_URL` 的构建会禁止索引；公开发布前必须设置并重新构建。不要用假域名填 canonical。
 - JSON-LD 仅在配置 `Astro.site` 且页面可索引时输出；序列化时转义 `<`。构建检查只豁免精确的 `application/ld+json` 数据块，继续禁止内联可执行脚本，不放宽占位域名检查。
 - 分享图默认使用 `public/social/printready.png`（1200×630）；页面 props 或指南 frontmatter 可用 `shareImage`（站内根路径）及 `shareImageAlt` 覆盖。未配置域名时保留相对图片路径。
-- 检查配置域名的产物时，构建与 `node scripts/check-build.mjs` 必须使用同一个显式导出的 `SITE_URL`；检查后清除该变量并重新构建，避免遗留测试地址。新增指南须同时进入 `publishedRoutes`，目录自动读取指南 Markdown。
+- 检查配置域名的产物时，构建与 `node scripts/check-build.mjs` 必须使用同一个显式导出的 `SITE_URL`；检查后清除该变量并重新构建，避免遗留测试地址。新增指南须同时进入 `publishedRoutes`；目录和构建检查均须识别 Markdown 与 `.astro` 指南，排除目录页，不硬编码数量。`.astro` 指南须导出 `frontmatter` 并传入 ArticleLayout。
 - 浏览器连接主机不可用时，原生 Chrome 也可能因无法确认当前 URL 被 Computer Use 策略停止；此时结束 UI 操作并明确记录桌面、手机和平板的渲染验收缺口。
 - Windows PowerShell 的 `node -e` 可能吞掉 JavaScript 字符串引号；多行临时检查可用单引号 here-string 管道传给 `node --input-type=module`。
 - 站点位于 `website100/01_PrintReady/`，Git 仓库位于上一级 `website100/`。运行 npm 命令时进入站点目录；新增站点与本项目平级，不放入本项目源码。
+- 商店最低像素表不等于质量建议，也不能推定为编辑器警告阈值。Walgreens/CVS 标准照片最低表可低至 90 PPI，Walgreens 消费者 FAQ 建议至少 200 PPI；开发者页另写 300 DPI。两份官方材料的横幅数字冲突，本次不列。
+- 商店与平台资料保留官方来源、页面更新日期（若有）和独立核查日期。本批核查为 November 2026；CVS 官方页仍标 2016 年更新。Costco 当前公开帮助页未找到像素/PPI 数字，不采用博客数值；WhatsApp Standard/HD 没有官方固定像素，须检查实际文件。
+- 数字检查器复用 `print.ts` 的 cover-crop/PPI 计算，不引入图片解码；几何裁切边界保留浮点，展示时才舍入。单位切换保留物理尺寸，纸张方向须匹配图片；PPI 分档仅为通用参考，不预测商店警告。

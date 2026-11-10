@@ -43,6 +43,8 @@ The 8 × 10 crop removes 252 pixels of height, or **252 ÷ 4032 × 100 = 6.25%**
 
 ## Use the final file for the final check
 
+If your copy came from a message or social post, check the [Instagram, WhatsApp and screenshot guide](/guides/instagram-whatsapp-screenshot-print-size/) before relying on the camera's original pixel count.
+
 Crop a copy in your photo editor, export it at full size, and open the export in the [PrintReady print size checker](/tools/print-size/). Enter the intended print width and confirm that the resulting height matches your order. The checker keeps the file's ratio and processes the image locally in your browser.
 
 Use the provider's resolution and file-format instructions to choose a target. For a large or important order, a small test section printed at the final scale can help you judge visible detail. Match any colour or paper choices to the final order as closely as possible.

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { describePpi, fromInches, printAtWidth, readPrintWidth, sizeAtPpi, toInches } from '../src/lib/print.ts';
+import { describePpi, fromInches, printAtWidth, printWithCoverCrop, readPrintWidth, sizeAtPpi, toInches } from '../src/lib/print.ts';
 
 const close = (actual: number, expected: number) => assert.ok(Math.abs(actual - expected) < 0.00001, `${actual} != ${expected}`);
 const pixels = { width: 2048, height: 2560 };
@@ -33,4 +33,44 @@ test('PPI reference boundaries are explicit and do not certify print quality', (
 test('portrait and landscape dimensions remain distinct', () => {
   assert.equal(printAtWidth({ width: 3000, height: 2000 }, 12, 'in').height, 8);
   assert.equal(printAtWidth({ width: 2000, height: 3000 }, 12, 'in').height, 18);
+});
+
+test('cover-crop keeps matching ratios and calculates both print edges', () => {
+  const result = printWithCoverCrop({ width: 1200, height: 1800 }, { width: 4, height: 6 }, 'in');
+  assert.deepEqual(result.usedPixels, { width: 1200, height: 1800 });
+  assert.equal(result.cropped, false);
+  close(result.ppi, 300);
+  close(result.usedPixels.height / 6, result.ppi);
+});
+
+test('Instagram portrait example crops width for 4 by 6 and height for 8 by 10', () => {
+  const pixels = { width: 1080, height: 1440 };
+  const small = printWithCoverCrop(pixels, { width: 4, height: 6 }, 'in');
+  assert.deepEqual(small.usedPixels, { width: 960, height: 1440 });
+  assert.equal(small.cropped, true);
+  close(small.ppi, 240);
+  const large = printWithCoverCrop(pixels, { width: 8, height: 10 }, 'in');
+  assert.deepEqual(large.usedPixels, { width: 1080, height: 1350 });
+  assert.equal(large.cropped, true);
+  close(large.ppi, 135);
+});
+
+test('cover-crop is symmetric when both image and print are rotated', () => {
+  const result = printWithCoverCrop({ width: 1440, height: 1080 }, { width: 6, height: 4 }, 'in');
+  assert.deepEqual(result.usedPixels, { width: 1440, height: 960 });
+  close(result.ppi, 240);
+});
+
+test('cover-crop preserves physical size in centimetres and fractional crop edges', () => {
+  const result = printWithCoverCrop({ width: 1001, height: 1500 }, { width: 12.7, height: 17.78 }, 'cm');
+  close(result.usedPixels.width, 1001);
+  close(result.usedPixels.height, 1401.4);
+  close(result.ppi, 200.2);
+  close(result.usedPixels.height / toInches(17.78, 'cm'), result.ppi);
+});
+
+test('official 4 by 6 minimum example is 90 PPI with no crop', () => {
+  const result = printWithCoverCrop({ width: 540, height: 360 }, { width: 6, height: 4 }, 'in');
+  assert.equal(result.cropped, false);
+  close(result.ppi, 90);
 });
