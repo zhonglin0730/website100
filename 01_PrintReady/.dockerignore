@@ -1,0 +1,11 @@
+node_modules
+.astro
+dist
+.git
+.tmp
+artifacts
+.env
+.env.*
+docs
+README.md
+HANDOFF.md

@@ -50,7 +50,37 @@ npm run dev
 
 ## 发布配置
 
-当前已完成架构和本地原型，未购买域名、申请联盟、配置托管或上线。托管服务的构建根目录应设为 `01_PrintReady`。
+### Docker / 云服务器
+
+已提供多阶段 `Dockerfile`、`compose.yaml` 和 `docker/nginx.conf`。Node 只在构建阶段安装依赖并运行验证；运行镜像使用非 root Nginx 单 worker 提供静态文件。
+
+在 `01_PrintReady/` 中执行：
+
+```powershell
+docker compose up -d --build --wait
+npm run docker:check
+```
+
+默认访问 `http://127.0.0.1:8080/`。通过 `.env` 中的 `PRINTREADY_PORT` 可调整宿主端口，`SITE_URL` 填正式 HTTPS 地址。`SITE_URL` 是构建参数，变更后须使用 `--build` 重新构建；仅重启容器不会更新 canonical、robots 与 sitemap。
+
+端口仅绑定宿主机回环地址，正式公网访问由服务器的 HTTPS 反向代理或 Tunnel 转发。部署前须确认服务器用户名、架构、Docker 和已有端口占用，再选择公网入口。Docker 镜像构建与本地运行不需要 Cloudflare 账号；使用其 DNS 或 Tunnel 时才需要该账号的相应权限。
+
+Nginx 不识别 Cloudflare 的 `_headers` 文件，因此已在 `docker/nginx.conf` 实现对应安全头、哈希资源缓存和自定义 404。`npm run docker:check -- http://127.0.0.1:其他端口` 检查容器实际响应、安全头一致性、gzip、缓存与 404；页面和错误响应采用 `no-cache`，成功的哈希资源采用长期缓存。
+
+查看状态用 `docker compose ps`，查看日志用 `docker compose logs --tail 50 web`，停止本项目用 `docker compose down`。发布前保留上一镜像标签；需要回退时，让 Compose 使用旧镜像后执行 `docker compose up -d --no-build --wait`。
+
+尚无域名时，可启用可选的临时 HTTPS 预览：
+
+```sh
+docker compose -f compose.yaml -f compose.preview.yaml up -d --wait
+docker compose -f compose.yaml -f compose.preview.yaml logs --tail 50 preview
+```
+
+日志中的 `https://…trycloudflare.com` 为公开预览地址。[Quick Tunnel](https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/) 不需要 Cloudflare 账号或域名，重启可能更换地址，仅用于测试。无正式 `SITE_URL` 的构建继续禁止索引。停止预览用 `docker compose -f compose.yaml -f compose.preview.yaml stop preview`；管理含预览的完整项目时均使用两个 `-f` 参数。
+
+### 其他静态托管
+
+当前已完成架构、本地原型及 Docker 配置，公网部署状态以实际交付结果为准。托管服务的构建根目录应设为 `01_PrintReady`。
 
 1. 复制 `.env.example` 为 `.env`。
 2. 把 `SITE_URL` 设为真实 HTTPS 根域名，例如 `https://你的域名`，不要带路径。
