@@ -10,4 +10,9 @@
 - Astro 静态输出不需服务器适配器。技能数据库中的 `output: 'hybrid'` 建议已过时，不应照搬。
 - `_headers` 只在支持它的托管服务生效；Astro preview 不应用该文件。生产头验证使用项目本地 QA 服务，正式上线仍需复核实际响应头。
 - 未设置真实 `SITE_URL` 的构建会禁止索引；公开发布前必须设置并重新构建。不要用假域名填 canonical。
+- JSON-LD 仅在配置 `Astro.site` 且页面可索引时输出；序列化时转义 `<`。构建检查只豁免精确的 `application/ld+json` 数据块，继续禁止内联可执行脚本，不放宽占位域名检查。
+- 分享图默认使用 `public/social/printready.png`（1200×630）；页面 props 或指南 frontmatter 可用 `shareImage`（站内根路径）及 `shareImageAlt` 覆盖。未配置域名时保留相对图片路径。
+- 检查配置域名的产物时，构建与 `node scripts/check-build.mjs` 必须使用同一个显式导出的 `SITE_URL`；检查后清除该变量并重新构建，避免遗留测试地址。新增指南须同时进入 `publishedRoutes`，目录自动读取指南 Markdown。
+- 浏览器连接主机不可用时，原生 Chrome 也可能因无法确认当前 URL 被 Computer Use 策略停止；此时结束 UI 操作并明确记录桌面、手机和平板的渲染验收缺口。
+- Windows PowerShell 的 `node -e` 可能吞掉 JavaScript 字符串引号；多行临时检查可用单引号 here-string 管道传给 `node --input-type=module`。
 - 站点位于 `website100/01_PrintReady/`，Git 仓库位于上一级 `website100/`。运行 npm 命令时进入站点目录；新增站点与本项目平级，不放入本项目源码。

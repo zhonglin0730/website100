@@ -1,12 +1,29 @@
 ---
 import SiteLayout from './SiteLayout.astro';
 import AdSlot from '../components/AdSlot.astro';
-interface Props { title?: string; description?: string; frontmatter?: { title: string; description: string; adPlacement?: 'article-end' } }
-const { title, description, frontmatter } = Astro.props;
+interface Props {
+  title?: string;
+  description?: string;
+  shareImage?: string;
+  shareImageAlt?: string;
+  frontmatter?: {
+    title: string;
+    description: string;
+    adPlacement?: 'article-end';
+    datePublished?: string;
+    dateModified?: string;
+    shareImage?: string;
+    shareImageAlt?: string;
+  };
+}
+const { title, description, frontmatter, shareImage, shareImageAlt } = Astro.props;
 const heading = title ?? frontmatter!.title;
 const isGuide = Astro.url.pathname.startsWith('/guides/');
 ---
-<SiteLayout title={heading} description={description ?? frontmatter?.description}>
+<SiteLayout title={heading} description={description ?? frontmatter?.description}
+  pageType={isGuide ? 'Article' : undefined}
+  datePublished={frontmatter?.datePublished} dateModified={frontmatter?.dateModified}
+  shareImage={shareImage ?? frontmatter?.shareImage} shareImageAlt={shareImageAlt ?? frontmatter?.shareImageAlt}>
   <article class="article wrap">
     <a class="back-link" href={isGuide ? '/guides/' : '/'}>{isGuide ? '← Print notes' : '← Home'}</a>
     <h1>{heading}</h1>

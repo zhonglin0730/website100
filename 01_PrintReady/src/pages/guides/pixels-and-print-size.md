@@ -3,6 +3,8 @@ layout: ../../layouts/ArticleLayout.astro
 title: How big can I print a 2048 pixel image?
 description: A worked example of print dimensions and effective PPI, using a synthetic 2048 by 2560 pixel image.
 adPlacement: article-end
+datePublished: '2026-11-06'
+dateModified: '2026-11-10'
 ---
 
 A 2048 pixel wide image is **6.83 inches (17.34 cm) wide at 300 PPI**. Print it 12 inches wide and the effective resolution becomes **170.67 PPI**. The pixels haven’t changed; their physical size has.

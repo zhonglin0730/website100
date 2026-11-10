@@ -10,4 +10,15 @@ export const tools = [
 ] as const;
 
 // Only published routes belong in the sitemap. Planned tools have no public pages.
-export const publishedRoutes = ['/', '/tools/print-size/', '/guides/', '/guides/pixels-and-print-size/', '/about/', '/privacy/', '/disclosure/'];
+export const publishedRoutes = [
+  '/',
+  '/tools/print-size/',
+  '/guides/',
+  '/guides/pixels-and-print-size/',
+  '/guides/photo-print-ppi/',
+  '/guides/print-size-pixel-dimensions/',
+  '/guides/phone-photo-print-size/',
+  '/about/',
+  '/privacy/',
+  '/disclosure/',
+];
