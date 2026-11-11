@@ -241,6 +241,7 @@ button:disabled {
 .hero-art {
   position:relative;
   min-height:424px;
+  padding-top:64px;
   background:#eae7de;
   border-radius:150px 150px 12px 12px;
   display:flex;
@@ -255,6 +256,7 @@ button:disabled {
   color:var(--muted)
 }
 .art-print {
+  position:relative;
   background:#fefdf9;
   padding:12px 12px 0;
   width:224px;
@@ -309,8 +311,10 @@ button:disabled {
   color:var(--muted)
 }
 .art-tick-top {
-  top:52px;
-  left:35px
+  bottom:calc(100% + 6px);
+  left:50%;
+  transform:translateX(-50%);
+  white-space:nowrap
 }
 .art-tick-side {
   right:17px;
@@ -580,8 +584,8 @@ button:disabled {
   background:var(--sand);
   border-radius:9px;
   font-family:var(--font-serif);
-  font-size:68px;
-  line-height:.85;
+  font-size:42px;
+  line-height:.95;
   display:flex;
   flex-direction:column;
   justify-content:center;
@@ -744,7 +748,9 @@ button:disabled {
 }
 .hero-art {
   min-height:350px;
-  padding-top:28px;
+  flex-direction:column;
+  gap:34px;
+  padding:80px 24px 24px;
   max-width:450px;
   width:100%;
   justify-self:center
@@ -761,12 +767,8 @@ button:disabled {
   left:25px;
   top:28px
 }
-.art-tick-top {
-  display:none
-}
 .art-result {
-  right:-6px;
-  bottom:16px;
+  position:static;
   padding:12px
 }
 .art-result strong {

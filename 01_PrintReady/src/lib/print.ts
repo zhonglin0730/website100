@@ -19,17 +19,21 @@ export function printAtWidth(pixels: Dimensions, width: number, unit: Unit) {
   return { width, height: width * pixels.height / pixels.width, ppi: pixels.width / toInches(width, unit) };
 }
 
-// Geometric cover-crop, without resampling or rounding away fractional edges.
+// Retain whole pixels and use the lower density across the two print edges.
 export function printWithCoverCrop(pixels: Dimensions, print: Dimensions, unit: Unit) {
   const ratio = print.width / print.height;
+  const width = Math.min(pixels.width, pixels.height * ratio);
+  const height = Math.min(pixels.height, pixels.width / ratio);
+  // Compensate for floating-point error just below a whole-pixel boundary.
+  const tolerance = Number.EPSILON * 4;
   const usedPixels = {
-    width: Math.min(pixels.width, pixels.height * ratio),
-    height: Math.min(pixels.height, pixels.width / ratio),
+    width: Math.floor(width + width * tolerance),
+    height: Math.floor(height + height * tolerance),
   };
   return {
     usedPixels,
     cropped: Math.abs(pixels.width / pixels.height - ratio) > 1e-10,
-    ppi: printAtWidth(usedPixels, print.width, unit).ppi,
+    ppi: Math.min(usedPixels.width / toInches(print.width, unit), usedPixels.height / toInches(print.height, unit)),
   };
 }
 

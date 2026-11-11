@@ -18,7 +18,7 @@ For an 8 × 10 inch image area, the calculation produces the following pixel bud
 | Target PPI | Required pixels | Pixel count |
 | --- | --- | --- |
 | 150 | 1200 × 1500 | 1.80 MP |
-| 240 | 1920 × 2400 | 4.608 MP |
+| 240 | 1920 × 2400 | 4.61 MP |
 | 300 | 2400 × 3000 | 7.20 MP |
 
 For example, 8 × 240 = 1920 and 10 × 240 = 2400. Multiplying the two edges gives 4,608,000 pixels. MP here means one million pixels. The jump from 150 to 300 PPI doubles both edges and therefore quadruples the pixel count.

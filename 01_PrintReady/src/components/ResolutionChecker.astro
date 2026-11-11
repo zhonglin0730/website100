@@ -33,7 +33,7 @@
       <p><strong data-cover-band></strong> <span data-cover-detail></span></p>
     </div>
   </div>
-  <p class="field-hint">Assumes the lab fills the paper and crops overflow, with no extra zoom. Crop edges and PPI are shown to two decimals when needed. This calculates density; it does not assess blur or compression.</p>
+  <p class="field-hint">Assumes the lab fills the paper and crops overflow, with no extra zoom. Retained dimensions are rounded down to whole pixels. PPI uses the lower density across both print edges and is shown to two decimals when needed. This calculates density; it does not assess blur or compression.</p>
   <p>These 300 / 150 PPI bands are generic planning references, <strong>not a prediction of any specific store’s warning</strong>. Store rules differ: see the <a href="/guides/walgreens-cvs-costco-print-resolution/">published official figures</a>. To check a real file privately in your browser, use the <a href="/tools/print-size/">print size checker</a>.</p>
   <noscript><p>This numeric checker needs JavaScript. Divide retained pixels by print inches, or use the worked examples in our <a href="/guides/instagram-whatsapp-screenshot-print-size/">compressed-photo guide</a>.</p></noscript>
 </section>
@@ -66,6 +66,12 @@
       return;
     }
     const crop = printWithCoverCrop({ width: pixels[0]!, height: pixels[1]! }, { width: sizes[0]!, height: sizes[1]! }, unit);
+    if (crop.usedPixels.width < 1 || crop.usedPixels.height < 1) {
+      result.hidden = true;
+      error.hidden = false;
+      error.textContent = 'This print aspect ratio retains less than one whole pixel on an edge. Choose a closer print aspect ratio.';
+      return;
+    }
     const band = describePpi(crop.ppi);
     checker.querySelector('[data-cover-ppi]')!.textContent = format(crop.ppi);
     checker.querySelector('[data-cover-pixels]')!.textContent = `${crop.cropped ? 'Crop needed' : 'No crop needed'}: ${format(crop.usedPixels.width)} × ${format(crop.usedPixels.height)} pixels used (width × height).`;
@@ -80,7 +86,7 @@
     for (const name of ['print-width', 'print-height']) {
       const field = input(name);
       const value = readPrintWidth(field.value);
-      if (value !== null) field.value = String(Number(fromInches(toInches(value, unit), next).toFixed(8)));
+      if (value !== null) field.value = String(fromInches(toInches(value, unit), next));
     }
     unit = next;
     calculate();
@@ -114,5 +120,6 @@
   .resolution-presets { display:flex; flex-wrap:wrap; gap:8px; margin-block:8px 16px; }
   .resolution-presets button { min-height:44px; padding:6px 12px; background:var(--green-light); border:1px solid var(--line); border-radius:6px; }
   .resolution-checker .ppi-result { margin-top:24px; }
+  .resolution-checker .field-hint { font-size:12px; }
   @media(max-width:767px) { .resolution-checker { padding:16px; } }
 </style>

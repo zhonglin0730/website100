@@ -2,18 +2,30 @@
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import Icon from '../../components/Icon.astro';
 type GuideModule = { frontmatter: { title: string; description: string; datePublished: string } };
+const guideMarks: Record<string, [string, string]> = {
+  'phone-photo-print-size': ['3024', '× 4032 px'],
+  'instagram-whatsapp-screenshot-print-size': ['1080', 'px wide'],
+  'photo-print-ppi': ['300', 'PPI'],
+  'low-resolution-warning-photo-print': ['90', 'PPI example'],
+  'print-size-pixel-dimensions': ['4 × 6', 'inches'],
+  'walgreens-cvs-costco-print-resolution': ['540', '× 360 px'],
+  'pixels-and-print-size': ['2048', 'px wide'],
+};
 const guides = Object.entries(import.meta.glob<GuideModule>(['./*.md', './*.astro', '!./index.astro'], { eager: true }))
-  .map(([file, guide]) => ({ frontmatter: guide.frontmatter, url: `/guides/${file.replace(/^\.\//, '').replace(/\.(md|astro)$/, '')}/` }))
+  .map(([file, guide]) => {
+    const slug = file.replace(/^\.\//, '').replace(/\.(md|astro)$/, '');
+    return { frontmatter: guide.frontmatter, url: `/guides/${slug}/`, mark: guideMarks[slug] };
+  })
   .sort((a, b) => b.frontmatter.datePublished.localeCompare(a.frontmatter.datePublished) || a.frontmatter.title.localeCompare(b.frontmatter.title));
 ---
-<SiteLayout title="Print notes">
+<SiteLayout title="Print notes" description="Practical guides to photo pixels, print dimensions, PPI, cropping and low-resolution warnings before you order a print.">
   <section class="wrap notes-page">
     <p class="eyebrow">PRINT NOTES</p>
     <h1>A little know-how.<br /><em>A better starting point.</em></h1>
     <p class="page-intro">Short, practical explanations for the moments before print.</p>
     {guides.map(guide => (
       <a href={guide.url} class="guide-card">
-        <span class="guide-mark" aria-hidden="true">px<br /><small>÷ inches</small></span>
+        <span class="guide-mark" aria-hidden="true">{guide.mark[0]}<small>{guide.mark[1]}</small></span>
         <div>
           <span class="eyebrow">PRINT NOTES</span>
           <h2>{guide.frontmatter.title}</h2>

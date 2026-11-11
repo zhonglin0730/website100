@@ -45,7 +45,7 @@ test('charts include symbols, names, all colour keys, stitch counts and licence 
     p.palette.forEach((c,i)=>assert.ok(svg.includes(String.fromCharCode(65+i)+' · '+c.name+' · '+c.hex)));
     assert.ok(!/undefined|NaN/.test(svg));
     const preview=needlepointSvg(p);assert.ok(preview.includes('tent-stitch preview'));
-    assert.equal((preview.match(/l16-16/g)||[]).length,stitchCount(p));
+    assert.equal((preview.match(/stroke-width="7" stroke-linecap="round"/g)||[]).length,stitchCount(p));
     assert.ok(!preview.includes('l-16 16'));
   }
 });
@@ -64,4 +64,31 @@ test('stitch diagrams have one-intersection fronts and distinguish reverse trave
   assert.deepEqual(reverseSpans('continental')[0],[-2,1]);
   const basket=reverseSpans('basketweave');assert.deepEqual(basket[1],[0,2]);assert.deepEqual(basket[3],[-2,0]);
   assert.throws(()=>stitchDiagram('unknown'));
+});
+test('separate stitch panels preserve desktop geometry and readable mobile labels',()=>{
+  for(const [kind,steps] of Object.entries(stitchPaths)){
+    const diagram=stitchDiagram(kind);
+    assert.match(diagram,/role="group" aria-label="[^"]+ front stitch sequence and reverse thread travel"/);
+    const panels=[...diagram.matchAll(/<svg ([^>]+)>([\s\S]*?)<\/svg>/g)];
+    assert.equal(panels.length,2);
+    const widths=panels.map(([,attributes,body],index)=>{
+      assert.match(attributes,/role="img" aria-label="[^"]+ (?:front stitch sequence|reverse thread travel)"/);
+      assert.ok(body.includes('<title>')&&body.includes('four-by-four canvas grid'));
+      const [,x,y,width,height]=attributes.match(/viewBox="(\d+) (\d+) (\d+) (\d+)"/).map(Number);
+      assert.equal(x,index?260:0);assert.equal(y,0);assert.equal(height,296);
+      // 320/390/600 px viewports minus the site's 36 px gutters, 20 px figure padding and 2 px borders.
+      for(const viewport of [320,390,600]){
+        const scale=(viewport-58)/width;
+        for(const [,fontSize] of body.matchAll(/font-size="(\d+)"/g)){
+          assert.ok(Number(fontSize)*scale>=11,kind+' unreadable label at '+viewport+' px');
+        }
+      }
+      return width;
+    });
+    assert.equal(widths[0]+widths[1],560,'desktop retains the original composition width');
+    assert.equal((panels[0][2].match(/stroke-width="7" stroke-linecap="round"/g)||[]).length,steps.length);
+    assert.equal((panels[1][2].match(/stroke-dasharray="5 3"/g)||[]).length,steps.length-1);
+    assert.ok(!panels[0][2].includes('stroke-dasharray='),'reverse paths stay in the reverse panel');
+    assert.ok(!panels[1][2].includes('text-anchor="middle"'),'stitch numbers stay in the front panel');
+  }
 });

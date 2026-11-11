@@ -16,6 +16,7 @@ test('built needlepoint pages have static charts, legends, mesh tables and downl
     const html=await load('needlepoint/'+p.id+'/index.html');
     assert.ok(html.includes(p.name+' symbol chart with colour legend'));
     assert.ok(html.includes('Free for personal stitching. Do not resell or redistribute the chart as your own design.'));
+    assert.match(html,/<\/svg><\/div><p class="chart-zoom-hint small">Pinch to zoom, or use Download SVG chart for a full-size copy\.<\/p>/);
     p.palette.forEach(c=>assert.ok(html.includes(c.hex)&&html.includes(c.name)));
     for(const mesh of [10,13,18]){
       const size=meshSize(p.width,p.height,mesh);
@@ -25,7 +26,8 @@ test('built needlepoint pages have static charts, legends, mesh tables and downl
     assert.ok((await load('assets/charts/'+p.id+'.svg')).includes('personal use'));
   }
   const guide=await load('guides/needlepoint-stitches/index.html');
-  assert.equal((guide.match(/<svg /g)||[]).length,4);assert.ok(!guide.includes('__STITCH'));
+  assert.equal((guide.match(/class="stitch-panels"/g)||[]).length,4);
+  assert.equal((guide.match(/<svg /g)||[]).length,8);assert.ok(!guide.includes('__STITCH'));
 });
 test('all HTML routes link to needlepoint in both navigation areas and have social tags',async()=>{
   async function walk(dir=''){
@@ -46,6 +48,23 @@ test('all HTML routes link to needlepoint in both navigation areas and have soci
   const guide=await load('guides/needlepoint-stitches/index.html');
   assert.ok(guide.includes('2–3'));assert.ok(!/\d\?\d/.test(guide));
   assert.ok((await load('about/index.html')).includes('seven small needlepoint designs'));
+});
+test('information pages have specific metadata and the fabric formula retains its division sign',async()=>{
+  const descriptions=new Set();
+  for(const route of ['about','privacy','disclosure']){
+    const html=await load(route+'/index.html');
+    const description=html.match(/<meta name="description" content="([^"]+)"/)[1];
+    assert.ok(description.length>60,route+' needs a meaningful description');
+    assert.ok(!description.includes('at StitchShelf'));
+    descriptions.add(description);
+    const title=html.match(/<title>(.*?)<\/title>/)[1];
+    assert.equal((title.match(/StitchShelf/g)||[]).length,1);
+  }
+  assert.equal(descriptions.size,3);
+  assert.ok((await load('guides/fabric-count-and-size/index.html')).includes('stitches ÷ mesh gives inches'));
+  for(const pattern of needlepointPatterns){
+    assert.ok(!(await load('needlepoint/'+pattern.id+'/index.html')).includes('christmas'));
+  }
 });
 test('SEO uses a real configured origin, or stays an origin-free noindex preview',async()=>{
   const home=await load('index.html'),sitemap=await load('sitemap.xml'),robots=await load('robots.txt');

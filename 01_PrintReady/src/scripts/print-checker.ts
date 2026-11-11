@@ -46,6 +46,7 @@ function renderCalculation() {
 function releaseImage() {
   if (image) URL.revokeObjectURL(image.previewUrl);
   image = undefined;
+  preview.hidden = true;
   preview.removeAttribute('src');
 }
 
@@ -76,6 +77,7 @@ async function loadImage(filePromise: Promise<File> | File, example = false) {
     }
     image = opened;
     preview.src = opened.previewUrl;
+    preview.hidden = false;
     preview.alt = example ? 'Synthetic example: a terracotta sun above a green hillside' : 'Preview of your selected image';
     element('[data-file-name]').textContent = opened.name;
     element('[data-file-dimensions]').textContent = `${opened.width.toLocaleString('en-US')} × ${opened.height.toLocaleString('en-US')} px · ${opened.type}${example ? ' · Synthetic example' : ''}`;

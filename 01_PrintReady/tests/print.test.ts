@@ -61,12 +61,34 @@ test('cover-crop is symmetric when both image and print are rotated', () => {
   close(result.ppi, 240);
 });
 
-test('cover-crop preserves physical size in centimetres and fractional crop edges', () => {
+test('cover-crop rounds retained centimetre crop dimensions down and uses both edges for PPI', () => {
   const result = printWithCoverCrop({ width: 1001, height: 1500 }, { width: 12.7, height: 17.78 }, 'cm');
-  close(result.usedPixels.width, 1001);
-  close(result.usedPixels.height, 1401.4);
-  close(result.ppi, 200.2);
+  assert.deepEqual(result.usedPixels, { width: 1001, height: 1401 });
+  assert.equal(result.cropped, true);
+  close(result.ppi, 1401 / 7);
   close(result.usedPixels.height / toInches(17.78, 'cm'), result.ppi);
+  assert.ok(result.ppi <= result.usedPixels.width / toInches(12.7, 'cm'));
+  const rotated = printWithCoverCrop({ width: 1500, height: 1001 }, { width: 17.78, height: 12.7 }, 'cm');
+  assert.deepEqual(rotated.usedPixels, { width: 1401, height: 1001 });
+  close(rotated.ppi, result.ppi);
+});
+
+test('matching print ratios retain every pixel after conversion to centimetres', () => {
+  const pixels = { width: 1001, height: 1500 };
+  const inches = { width: 1001 / 300, height: 5 };
+  const cm = { width: fromInches(inches.width, 'cm'), height: fromInches(inches.height, 'cm') };
+  const result = printWithCoverCrop(pixels, cm, 'cm');
+  assert.deepEqual(result.usedPixels, pixels);
+  assert.equal(result.cropped, false);
+  close(result.ppi, 300);
+  close(result.ppi, printWithCoverCrop(pixels, inches, 'in').ppi);
+});
+
+test('an extreme aspect-ratio crop retains no whole pixels on its short edge', () => {
+  const result = printWithCoverCrop({ width: 1, height: 1000000 }, { width: 10000, height: 0.01 }, 'in');
+  assert.deepEqual(result.usedPixels, { width: 1, height: 0 });
+  assert.equal(result.cropped, true);
+  assert.equal(result.ppi, 0);
 });
 
 test('official 4 by 6 minimum example is 90 PPI with no crop', () => {
