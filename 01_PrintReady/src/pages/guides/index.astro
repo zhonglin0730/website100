@@ -3,6 +3,7 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
 import Icon from '../../components/Icon.astro';
 type GuideModule = { frontmatter: { title: string; description: string; datePublished: string } };
 const guideMarks: Record<string, [string, string]> = {
+  'kdp-cover-size-bleed': ['6 × 9', 'trim in inches'],
   'phone-photo-print-size': ['3024', '× 4032 px'],
   'instagram-whatsapp-screenshot-print-size': ['1080', 'px wide'],
   'photo-print-ppi': ['300', 'PPI'],

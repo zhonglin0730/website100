@@ -1,0 +1,67 @@
+---
+import { KDP_PAPERS, KDP_TRIMS } from '../lib/kdp';
+import '../styles/kdp.css';
+---
+<section class="checker kdp-calculator" aria-label="KDP cover calculator">
+  <div class="checker-workspace">
+    <div class="panel-heading"><h2>Your book</h2></div>
+    <form novalidate>
+      <label>Binding
+        <select name="binding"><option value="paperback">Paperback</option><option value="hardcover">Hardcover</option></select>
+      </label>
+      <label>Ink and paper
+        <select name="paper">{Object.entries(KDP_PAPERS).map(([value, stock]) => <option value={value}>{stock.label}</option>)}</select>
+      </label>
+      <label>Page count
+        <input name="pages" type="number" inputmode="numeric" min="1" step="1" value="200" required aria-describedby="kdp-page-range kdp-error" />
+      </label>
+      <p class="field-hint" id="kdp-page-range"></p>
+      <label>Trim size in inches (width × height)
+        <select name="trim">
+          {KDP_TRIMS.map(trim => <option value={`${trim.width},${trim.height}`} selected={trim.width === 6 && trim.height === 9} data-hardcover={trim.hardcover ? 'true' : 'false'}>{trim.width} × {trim.height} in</option>)}
+          <option value="custom" data-hardcover="false">Custom paperback trim</option>
+        </select>
+      </label>
+      <fieldset class="kdp-custom" hidden>
+        <legend>Custom paperback trim</legend>
+        <div class="kdp-custom-fields">
+          <label>Width in inches<input name="width" type="number" inputmode="decimal" min="4" max="8.5" step="any" value="6" aria-describedby="kdp-error" /></label>
+          <label>Height in inches<input name="height" type="number" inputmode="decimal" min="6" max="11.69" step="any" value="9" aria-describedby="kdp-error" /></label>
+        </div>
+        <p class="field-hint">Width 4–8.5 in. Height 6–11.69 in.</p>
+      </fieldset>
+      <button type="submit" class="button primary">Calculate cover size</button>
+    </form>
+    <noscript><p>This calculator needs JavaScript. The formulas and examples are in the <a href="/guides/kdp-cover-size-bleed/">KDP cover size guide</a>.</p></noscript>
+  </div>
+  <div class="checker-results" aria-live="polite" aria-atomic="true">
+    <div class="panel-heading"><h2>Cover measurements</h2></div>
+    <p id="kdp-error" class="error-message" hidden></p>
+    <p data-page-status></p>
+    <div data-paperback-result hidden>
+      <dl class="kdp-measurements">
+        <div class="kdp-spine"><dt>Spine width</dt><dd><strong data-spine-in></strong> in <span data-spine-mm></span></dd></div>
+        <div><dt>Full cover width with bleed</dt><dd data-cover-width></dd></div>
+        <div><dt>Full cover height with bleed</dt><dd data-cover-height></dd></div>
+        <div><dt>Full cover pixels at 300 DPI</dt><dd data-cover-pixels></dd></div>
+        <div><dt>Front cover, before bleed</dt><dd data-front-size></dd></div>
+        <div><dt>Front cover area, before bleed</dt><dd data-front-area></dd></div>
+      </dl>
+      <p class="kdp-status" data-spine-status></p>
+      <p class="field-hint">Inches are rounded to 3 decimals and millimetres to 2. Pixels use the unrounded inches × 300, rounded up. Area uses 2 decimals.</p>
+    </div>
+    <div data-hardcover-result hidden>
+      <p><strong>KDP does not publish the hardcover spine formula — use KDP's official cover calculator.</strong></p>
+      <p class="kdp-official-link"><a class="text-link" href="https://kdp.amazon.com/cover-calculator">Open KDP’s official cover calculator →</a></p>
+      <dl class="kdp-measurements">
+        <div><dt>Wrap past the front cover edge</dt><dd>0.51 in (15 mm)</dd></div>
+        <div><dt>Text and images from the book edge</dt><dd>0.635 in (16 mm)</dd></div>
+        <div><dt>Spine hinge</dt><dd>0.4 in (10 mm)</dd></div>
+      </dl>
+      <p class="field-hint">These inch/mm pairs reproduce KDP’s published figures. Use the official template for placement.</p>
+    </div>
+  </div>
+</section>
+<script>
+  import '../scripts/kdp-calculator';
+</script>

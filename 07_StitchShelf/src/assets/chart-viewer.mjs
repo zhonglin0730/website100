@@ -3,6 +3,7 @@ export function initChartViewer(document,window){
   const dialog=document.querySelector('[data-chart-viewer]');
   if(!dialog||typeof dialog.showModal!=='function')return;
   const trigger=document.querySelector('[data-chart-open]');
+  const allSizes=trigger.hasAttribute('data-chart-all-sizes');
   const thumbnail=trigger.closest('.chart-thumbnail');
   const chart=thumbnail.querySelector('.chart-scroll');
   const scroller=dialog.querySelector('.chart-viewer-scroll');
@@ -11,10 +12,17 @@ export function initChartViewer(document,window){
   let scrollX,scrollY,previousTop;
   trigger.hidden=false;
   thumbnail.classList.add('chart-ready');
-  document.querySelector('.chart-zoom-hint').textContent='Tap the chart to open it full screen, or use Download SVG chart.';
+  document.querySelector('.chart-zoom-hint').textContent=allSizes?'Open the readable chart to see 22px squares. Scroll inside the viewer to follow the grid.':'Tap the chart to open it full screen, or use Download SVG chart.';
   trigger.addEventListener('click',()=>{
-    if(!mobile.matches||dialog.open)return;
-    scroller.replaceChildren(chart.querySelector('svg').cloneNode(true));
+    if((!mobile.matches&&!allSizes)||dialog.open)return;
+    const source=chart.querySelector('svg, canvas');
+    if(!source)return;
+    const copy=source.cloneNode(true);
+    if(source.tagName==='CANVAS'){
+      copy.removeAttribute('id');
+      copy.getContext('2d').drawImage(source,0,0);
+    }
+    scroller.replaceChildren(copy);
     scrollX=window.scrollX;scrollY=window.scrollY;previousTop=document.body.style.top;
     dialog.showModal();
     document.body.style.top=-scrollY+'px';
@@ -36,7 +44,7 @@ export function initChartViewer(document,window){
     document.body.style.top=previousTop;
     window.scrollTo({left:scrollX,top:scrollY,behavior:'instant'});
     scroller.replaceChildren();
-    (mobile.matches?trigger:chart).focus({preventScroll:true});
+    (mobile.matches||allSizes?trigger:chart).focus({preventScroll:true});
   });
-  mobile.addEventListener('change',()=>{if(!mobile.matches&&dialog.open)dialog.close();});
+  mobile.addEventListener('change',()=>{if(!mobile.matches&&!allSizes&&dialog.open)dialog.close();});
 }

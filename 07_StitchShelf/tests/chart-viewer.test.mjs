@@ -37,14 +37,20 @@ test('every inline symbol chart has one SVG, an accessible viewer and a wired th
   async function checkInline(dir='src'){
     for(const entry of await readdir(new URL('../'+dir+'/',import.meta.url),{withFileTypes:true})){
       if(entry.isDirectory())await checkInline(dir+'/'+entry.name);
-      else if(entry.name.endsWith('.html'))assert.ok(!(await load(dir+'/'+entry.name)).includes('class="chart-scroll"'),'New static inline chart needs viewer wiring');
+      else if(entry.name.endsWith('.html')){
+        const html=await load(dir+'/'+entry.name);
+        if(html.includes('class="chart-scroll"')){
+          assert.ok(html.includes('data-chart-viewer'),'New static inline chart needs viewer wiring');
+          assert.ok(html.includes('data-chart-open'),'New static inline chart needs a viewer trigger');
+        }
+      }
     }
   }
   await checkInline();
 });
 
 // Small event harness tests the production controller without adding a DOM dependency.
-function setup({supported=true,mobile=true}={}){
+function setup({supported=true,mobile=true,canvas=false,allSizes=false}={}){
   let focused;
   const element=()=>{
     const el=new EventTarget();
@@ -54,8 +60,9 @@ function setup({supported=true,mobile=true}={}){
     return el;
   };
   const dialog=element(),trigger=element(),thumbnail=element(),chart=element(),scroller=element(),close=element(),body=element(),hint={};
-  const svg={cloneNode:deep=>({deep})};
+  const svg=canvas?{tagName:'CANVAS',cloneNode:()=>({removeAttribute:name=>{scroller.removed=name;},getContext:()=>({drawImage:source=>{scroller.copied=source;}})})}:{cloneNode:deep=>({deep})};
   trigger.hidden=true;dialog.open=false;body.style={top:'3px'};
+  trigger.hasAttribute=name=>name==='data-chart-all-sizes'&&allSizes;
   trigger.closest=()=>thumbnail;
   thumbnail.querySelector=()=>chart;
   chart.querySelector=()=>svg;
@@ -124,4 +131,17 @@ test('desktop is inert, resizing closes the viewer, unsupported dialogs keep the
   assert.equal(fallback.trigger.hidden,true);
   assert.equal(fallback.thumbnail.classList.contains('chart-ready'),false);
   assert.equal(fallback.hint.textContent,undefined);
+});
+
+test('photo canvas opens on desktop, copies pixels and preserves the shared close behavior',()=>{
+  const h=setup({mobile:false,canvas:true,allSizes:true});
+  h.click(h.trigger);
+  assert.equal(h.dialog.open,true);
+  assert.equal(h.scroller.copied.tagName,'CANVAS');
+  assert.equal(h.scroller.removed,'id');
+  h.media.dispatchEvent(new Event('change'));
+  assert.equal(h.dialog.open,true);
+  h.click(h.close);
+  assert.equal(h.focused(),h.trigger);
+  assert.equal(h.body.classList.contains('chart-viewer-open'),false);
 });

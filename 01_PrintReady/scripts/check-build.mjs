@@ -12,12 +12,23 @@ const files = await walk(root);
 const siteUrl = (process.env.SITE_URL || '').trim();
 let jsBytes = 0;
 let cssBytes = 0;
+const titles = new Set();
+const descriptions = new Set();
 for (const filename of files) {
   const data = await readFile(filename);
   if (filename.endsWith('.js')) jsBytes += data.length;
   if (filename.endsWith('.css')) cssBytes += data.length;
   if (!filename.endsWith('.html')) continue;
   const html = data.toString();
+  const is404 = path.basename(filename) === '404.html';
+  const title = html.match(/<title>([^<]+)<\/title>/)?.[1];
+  const description = html.match(/<meta name="description" content="([^"]+)"/)?.[1];
+  if (!is404) {
+    assert.ok(title && !titles.has(title), `Missing or duplicate title in ${filename}`);
+    assert.ok(description && !descriptions.has(description), `Missing or duplicate description in ${filename}`);
+    titles.add(title);
+    descriptions.add(description);
+  }
   assert.ok(!html.includes('data-ad-preview'), 'Local advertisement previews must not be published');
   assert.ok(!/<script\b[^>]*src=["']https?:/i.test(html), 'No third-party scripts');
   // Only inert JSON-LD data blocks are allowed inline. Executable scripts remain external.
@@ -33,7 +44,6 @@ for (const filename of files) {
   }
   const robots = html.match(/<meta name="robots" content="([^"]*)"/i);
   assert.ok(robots, `Missing robots meta in ${path.relative(root, filename)}`);
-  const is404 = path.basename(filename) === '404.html';
   const noindexExpected = is404 || !siteUrl;
   assert.equal(robots[1], noindexExpected ? 'noindex, nofollow' : 'index,follow', `Unexpected robots meta in ${path.relative(root, filename)}: ${robots[1]}`);
   const route = `/${path.relative(root, filename).split(path.sep).join('/')}`.replace(/index\.html$/, '');
@@ -105,6 +115,8 @@ const guideFiles = (await readdir('src/pages/guides')).filter(file => /\.(md|ast
 const guideRoutes = guideFiles.map(guide => `/guides/${guide.replace(/\.(md|astro)$/, '')}/`);
 assert.deepEqual([...publishedRoutes.filter(route => route.startsWith('/guides/') && route !== '/guides/')].sort(), [...guideRoutes].sort(), 'Published guides and source pages must match');
 const guideIndex = await readFile(path.join(root, 'guides/index.html'), 'utf8');
+const toolFiles = (await readdir('src/pages/tools')).filter(file => file.endsWith('.astro'));
+assert.deepEqual(publishedRoutes.filter(route => route.startsWith('/tools/')).sort(), toolFiles.map(file => `/tools/${file.replace(/\.astro$/, '')}/`).sort(), 'Published tools and source pages must match');
 for (const route of guideRoutes) {
   assert.ok(publishedRoutes.includes(route), `Guide missing from publishedRoutes: ${route}`);
   assert.ok(guideIndex.includes(`href="${route}"`), `Guide missing from index: ${route}`);

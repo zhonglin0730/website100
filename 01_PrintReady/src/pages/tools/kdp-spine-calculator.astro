@@ -1,0 +1,33 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import KdpCalculator from '../../components/KdpCalculator.astro';
+import { KDP_PAPERS } from '../../lib/kdp';
+---
+<SiteLayout pageType="WebApplication" title="KDP Spine Width & Cover Size Calculator" description="Calculate paperback spine width, full cover size with bleed and 300 DPI pixels. Check KDP page limits and hardcover options using official Amazon specifications.">
+  <div class="wrap tool-page">
+    <div class="tool-intro">
+      <a href="/#toolkit-title" class="back-link">← The toolkit</a>
+      <h1>KDP spine width &amp; <em>cover size</em></h1>
+      <p>Choose your binding, paper, page count and trim. Get measurements for your cover file.</p>
+    </div>
+    <KdpCalculator />
+    <section class="kdp-notes" aria-label="How these measurements work">
+      <p>PrintReady is an independent tool, not affiliated with Amazon. Check the dimensions against <a href="https://kdp.amazon.com/cover-calculator">KDP’s official cover calculator and template</a> before uploading your cover.</p>
+      <p><a href="/guides/kdp-cover-size-bleed/">Read the cover size and bleed guide →</a></p>
+      <h2>Paperback cover math</h2>
+      <p>Add 0.125 in (3.2 mm) bleed at the top, bottom and outside edges. Cover width = bleed + back trim width + spine + front trim width + bleed. Cover height = bleed + trim height + bleed. The front cover area shown above uses the trim dimensions.</p>
+      <p>Multiply the page count by the selected spine factor in inches per page.</p>
+      <ul>{Object.values(KDP_PAPERS).map(stock => <li>{stock.label} · {stock.factor} in per page</li>)}</ul>
+      <p>Spine text requires at least 79 pages, or 80 in Cover Creator. Leave 0.0625 in (1.6 mm) between the text and each spine edge. Covers need a minimum of 300 DPI. Millimetre results are calculated from inches × 25.4.</p>
+      <p>Bleed, formulas, factors, spine text and resolution come from <a href="https://kdp.amazon.com/en_US/help/topic/G201953020">Amazon KDP’s Create a Paperback Cover</a>.</p>
+      <h2>Page limits and trim sizes</h2>
+      <p>KDP’s Print Options table lists paperback page ranges for 5 × 8 in and selected international trims. Most listed trims allow 24–828 pages for white paper or premium color, 24–776 for cream, and 72–600 for standard color.</p>
+      <p>At 8.27 × 10.12 in and 8.27 × 11.69 in, the white/premium range is 24–780 and the cream range is 24–730. Standard color allows 72–600 pages at 8.27 × 10.12 in and is unavailable at 8.27 × 11.69 in.</p>
+      <p>6 × 9 in is KDP’s default paperback trim. The current table omits its page range and those of several other presets and custom trims. For an unlisted trim, this calculator shows the general range based on the 5 × 8 in limits and a note to confirm in KDP. Custom paperback widths must be 4–8.5 in and heights 6–11.69 in. Confirm availability for the exact trim and marketplace.</p>
+      <p>Hardcover accepts 75–550 pages and five trims, shown in the selector. Standard color is unavailable for hardcover. Review the listed ranges in <a href="https://kdp.amazon.com/en_US/help/topic/G201834180">Amazon KDP’s Print Options</a>.</p>
+      <h2>Hardcover measurements</h2>
+      <p>Use KDP’s official cover calculator for the hardcover spine and full cover size. KDP lists a 0.51 in (15 mm) wrap, a 0.635 in (16 mm) text/image inset and a 0.4 in (10 mm) spine hinge in <a href="https://kdp.amazon.com/en_US/help/topic/GDTKFJPNQCBTMRV6">Create a Hardcover Cover</a>.</p>
+      <p class="field-hint">Official help pages checked November 11, 2026. Groundwood paper is unsupported because the cover help page supplies no spine factor.</p>
+    </section>
+  </div>
+</SiteLayout>

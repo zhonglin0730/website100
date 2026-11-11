@@ -1,0 +1,127 @@
+.kdp-calculator {
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr)
+}
+.kdp-calculator .checker-workspace,.kdp-calculator .checker-results {
+  min-width:0
+}
+.kdp-calculator form {
+  display:grid;
+  gap:16px
+}
+.kdp-calculator label {
+  display:grid;
+  gap:6px;
+  font-size:14px;
+  font-weight:600
+}
+.kdp-calculator input,.kdp-calculator select {
+  width:100%;
+  min-width:0;
+  min-height:46px;
+  padding:10px;
+  border:1px solid var(--line);
+  border-radius:6px;
+  background:var(--white);
+  color:var(--ink);
+  font:400 16px var(--font-sans)
+}
+.kdp-calculator [aria-invalid=true] {
+  border-color:var(--error)
+}
+.kdp-calculator .field-hint {
+  font-size:12px;
+  color:var(--muted);
+  margin:0
+}
+.kdp-calculator .checker-results>p,.kdp-calculator .checker-results>div>p {
+  font-size:14px;
+  margin-block:12px
+}
+.kdp-calculator .checker-results .field-hint {
+  font-size:12px
+}
+.kdp-custom {
+  margin:0;
+  padding:14px;
+  border:1px solid var(--line);
+  border-radius:6px;
+  min-width:0
+}
+.kdp-custom legend {
+  padding-inline:4px;
+  font-size:14px
+}
+.kdp-custom-fields {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:12px;
+  margin-bottom:8px
+}
+.kdp-measurements {
+  margin:0
+}
+.kdp-measurements>div {
+  padding-block:12px;
+  border-bottom:1px solid var(--line)
+}
+.kdp-measurements dt {
+  font-size:13px;
+  color:var(--muted)
+}
+.kdp-measurements dd {
+  margin:4px 0 0;
+  font-size:17px;
+  overflow-wrap:anywhere;
+  font-variant-numeric:tabular-nums
+}
+.kdp-spine dd {
+  font-size:20px
+}
+.kdp-spine strong {
+  font-family:var(--font-serif);
+  font-size:38px;
+  font-weight:400;
+  color:var(--green)
+}
+.kdp-status {
+  padding:12px;
+  border-radius:6px;
+  background:var(--green-light)
+}
+.kdp-official-link a {
+  min-height:44px;
+  text-decoration:underline
+}
+.kdp-notes {
+  max-width:800px;
+  padding-block:36px 56px
+}
+.kdp-notes h2 {
+  font-family:var(--font-serif);
+  margin-block:28px 12px
+}
+.kdp-notes p,.kdp-notes li {
+  font-size:15px;
+  margin-block:12px;
+  overflow-wrap:anywhere
+}
+.kdp-notes a {
+  color:var(--green);
+  text-decoration:underline;
+  text-underline-offset:3px
+}
+.kdp-notes ul {
+  padding-left:22px
+}
+.kdp-notes .field-hint {
+  font-size:12px
+}
+@media(max-width:767px) {
+  .kdp-calculator {
+    grid-template-columns:minmax(0,1fr)
+  }
+  .kdp-calculator .checker-workspace {
+    border-right:0;
+    border-bottom:1px solid var(--line)
+  }
+}

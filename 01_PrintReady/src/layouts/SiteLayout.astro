@@ -81,7 +81,8 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': stru
     <header class="site-header wrap">
       <a class="brand" href="/" aria-label="PrintReady home"><Icon name="crop" size={27} /><span>PrintReady<span class="brand-dot">.</span></span></a>
       <nav aria-label="Main navigation">
-        <a href="/tools/print-size/" aria-current={path.startsWith('/tools/') ? 'page' : undefined}>The tools</a>
+        <a href="/tools/print-size/" aria-current={path === '/tools/print-size/' ? 'page' : undefined}>Print size</a>
+        <a href="/tools/kdp-spine-calculator/" aria-current={path === '/tools/kdp-spine-calculator/' ? 'page' : undefined}>KDP cover</a>
         <a href="/guides/" aria-current={path.startsWith('/guides/') ? 'page' : undefined}>Print notes</a>
         <a class="nav-about" href="/about/" aria-current={path === '/about/' ? 'page' : undefined}>About</a>
       </nav>

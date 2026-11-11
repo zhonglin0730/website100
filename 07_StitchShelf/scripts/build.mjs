@@ -23,19 +23,21 @@ async function walk(dir,rel=''){
     if(entry.isDirectory()){await mkdir(to,{recursive:true});await walk(from,next);continue;}
     if(entry.name.endsWith('.html')){
       const route='/'+next.replaceAll('\\','/').replace(/index\.html$/,'');
-      let page=injectNeedlepoint(await readFile(from,'utf8'));
+      let page=injectNeedlepoint(await readFile(from,'utf8'))
+        .replaceAll('<a href="/#notes">Stitch notes</a>','<a href="/photo-to-cross-stitch/">Photo tool</a><a href="/guides/">Stitch notes</a>')
+        .replaceAll('<nav class="footer-links" aria-label="Site information"><a href="/needlepoint/">Needlepoint</a>','<nav class="footer-links" aria-label="Site information"><a href="/needlepoint/">Needlepoint</a><a href="/photo-to-cross-stitch/">Photo tool</a><a href="/guides/">Stitch notes</a>');
       const title=page.match(/<title>(.*?)<\/title>/s)?.[1]||config.name;
       const description=page.match(/<meta name="description" content="([^"]*)"/)?.[1]||config.description;
       const headline=page.match(/<h1[^>]*>(.*?)<\/h1>/s)?.[1].replace(/<[^>]+>/g,'').trim()||title;
       const decode=s=>s.replaceAll('&amp;','&').replaceAll('&quot;','"').replaceAll('&#39;',"'");
-      const isArticle=route.startsWith('/guides/'),isPattern=needlepointPatterns.some(p=>route==='/needlepoint/'+p.id+'/');
+      const isArticle=route.startsWith('/guides/')&&route!=='/guides/',isPattern=needlepointPatterns.some(p=>route==='/needlepoint/'+p.id+'/'),isPhotoTool=route==='/photo-to-cross-stitch/';
       const social='<meta property="og:title" content="'+esc(decode(title))+'"><meta property="og:description" content="'+esc(decode(description))+'"><meta property="og:type" content="'+(isArticle?'article':'website')+'">'+(origin?'<meta property="og:url" content="'+esc(origin+route)+'">':'')+'<meta name="twitter:card" content="summary"><meta name="twitter:title" content="'+esc(decode(title))+'"><meta name="twitter:description" content="'+esc(decode(description))+'">';
       const absolute=r=>origin+r;
       const schema=[];
       if(origin&&entry.name!=='404.html'){
         if(route==='/')schema.push({'@type':'WebSite',name:config.name,url:absolute('/'),description:config.description,inLanguage:'en'});
-        if(isArticle||isPattern){
-          schema.push({'@type':isArticle?'Article':'CreativeWork',name:decode(headline),...(isArticle?{headline:decode(headline)}:{}),description:decode(description),url:absolute(route),inLanguage:'en',author:{'@type':'Organization',name:config.name}});
+        if(isArticle||isPattern||isPhotoTool){
+          schema.push({'@type':isArticle?'Article':isPhotoTool?'WebApplication':'CreativeWork',name:decode(headline),...(isArticle?{headline:decode(headline)}:{}),...(isPhotoTool?{applicationCategory:'DesignApplication',operatingSystem:'Web browser',isAccessibleForFree:true}:{}),description:decode(description),url:absolute(route),inLanguage:'en',author:{'@type':'Organization',name:config.name}});
           const crumbs=[['Home','/'],...(isPattern?[['Needlepoint','/needlepoint/']]:[]),[decode(headline),route]];
           schema.push({'@type':'BreadcrumbList',itemListElement:crumbs.map(([name,url],i)=>({'@type':'ListItem',position:i+1,name,item:absolute(url)}))});
         }
