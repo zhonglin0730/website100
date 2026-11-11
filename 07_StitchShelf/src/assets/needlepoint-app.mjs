@@ -1,4 +1,6 @@
 import {meshSize} from './needlepoint.mjs';
+import {initChartViewer} from './chart-viewer.mjs';
+initChartViewer(document,window);
 const calculator=document.querySelector('[data-mesh-calculator]');
 if(calculator){
   const mesh=calculator.querySelector('select'),margin=calculator.querySelector('input');

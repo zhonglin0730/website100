@@ -44,7 +44,7 @@ async function walk(dir,rel=''){
       page=page.replaceAll('__SEO__',origin&&entry.name!=='404.html'?'<link rel="canonical" href="'+esc(origin+route)+'"><meta name="robots" content="index,follow">':'<meta name="robots" content="noindex,nofollow">')
         .replace('</head>',social+jsonld+'</head>')
         .replaceAll('<template data-recommendations></template>',promotion)
-        .replaceAll('__DISCLOSURE__',links.length?'Some links on this website are commercial recommendations. We may earn a commission from qualifying purchases through links marked as commercial.':'This version has no commissioned links or paid placements. Ordinary reference links are not paid recommendations.');
+        .replaceAll('__DISCLOSURE__',links.length?'Some links on this website are commercial recommendations. We may earn a commission from qualifying purchases through links marked as commercial.':'There are currently no commissioned links. Ordinary reference links are not paid recommendations.');
       await writeFile(to,page);if(entry.name!=='404.html') routes.push(route);
     }else await copyFile(from,to);
   }

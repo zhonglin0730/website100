@@ -16,7 +16,7 @@ test('built needlepoint pages have static charts, legends, mesh tables and downl
     const html=await load('needlepoint/'+p.id+'/index.html');
     assert.ok(html.includes(p.name+' symbol chart with colour legend'));
     assert.ok(html.includes('Free for personal stitching. Do not resell or redistribute the chart as your own design.'));
-    assert.match(html,/<\/svg><\/div><p class="chart-zoom-hint small">Pinch to zoom, or use Download SVG chart for a full-size copy\.<\/p>/);
+    assert.ok(html.includes('Use Download SVG chart for a full-size copy.'));
     p.palette.forEach(c=>assert.ok(html.includes(c.hex)&&html.includes(c.name)));
     for(const mesh of [10,13,18]){
       const size=meshSize(p.width,p.height,mesh);

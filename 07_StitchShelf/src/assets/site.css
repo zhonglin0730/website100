@@ -14,8 +14,20 @@
 @media(max-width:600px){.needlepoint-intro{grid-template-columns:1fr;gap:28px}.needlepoint-preview{padding:16px}.needlepoint-hero h1{font-size:2.8rem}.pattern-heading h1{font-size:2.7rem}.breadcrumbs{margin-bottom:28px}.mesh-controls{grid-template-columns:1fr}.stitch-diagram{padding:10px;margin-inline:0}.stitch-diagram figcaption{min-width:0}.pattern-next h2{font-size:1.9rem}}
 .stitch-panels{display:grid;grid-template-columns:minmax(0,260fr) minmax(0,300fr)}
 .chart-zoom-hint{display:none}
-@media screen and (max-width:600px){.stitch-panels{grid-template-columns:minmax(0,1fr);gap:16px}.chart-zoom-hint{display:block}}
+.chart-open{display:none}
+.chart-thumbnail{position:relative}
+.chart-viewer{width:100%;height:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:8px;border:0;background:transparent;color:var(--ink);overflow:hidden}
+.chart-viewer::backdrop{background:rgba(30,20,25,.65)}
+.chart-viewer-panel{display:flex;flex-direction:column;height:100%;min-height:0;background:var(--surface)}
+.chart-viewer-header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.chart-viewer-header h2{font-size:1.35rem;letter-spacing:-.02em;margin:0}
+.chart-viewer-header button{flex-shrink:0}
+.chart-viewer-scroll{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:white}
+.chart-viewer-scroll>svg{display:block;width:auto;height:auto;max-width:none}
+body.chart-viewer-open{position:fixed;inset-inline:0;overflow:hidden}
+@media screen and (max-width:600px){.stitch-panels{grid-template-columns:minmax(0,1fr);gap:16px}.chart-zoom-hint{display:block}.chart-ready{padding-bottom:46px}.chart-ready>.chart-scroll{margin-bottom:0}.chart-ready>.chart-open{display:block;position:absolute;inset:0;width:100%;padding:0;border:0;background:transparent;color:var(--accent)}.chart-open>span{position:absolute;bottom:0;left:0;right:0;min-height:46px;display:flex;align-items:center;justify-content:center;background:var(--surface);border:1px solid var(--line);font-weight:650}}
 @media print{
+  .chart-viewer{display:none!important}body.chart-viewer-open{position:static;overflow:visible}
   @page{margin:12mm}
   .needlepoint-pattern .breadcrumbs,.needlepoint-pattern .needlepoint-intro,.needlepoint-pattern .colour-section,.needlepoint-pattern .pattern-next,.needlepoint-pattern .chart-instructions,.needlepoint-pattern .pattern-heading>.lead,.needlepoint-pattern .size-section>.small{display:none!important}
   .needlepoint-pattern{padding:0}.needlepoint-pattern .pattern-heading{margin:0 0 12px}.needlepoint-pattern .pattern-heading h1{font-size:24pt;margin:4px 0}.needlepoint-pattern .eyebrow{font-size:9pt;margin-bottom:4px}.needlepoint-pattern .section{padding:10px 0;border:0}.needlepoint-pattern h2{font-size:16pt;margin:4px 0 8px}.chart-scroll{overflow:visible;border:0;margin:0}.chart-scroll>svg{width:100%;min-width:0;max-width:160mm;max-height:215mm;object-fit:contain}.chart-section{break-inside:avoid}.rights{font-size:9pt;margin:8px 0}.size-section{break-before:page;max-width:none;font-size:10pt}.size-section .note{background:none;border:1px solid #aaa;padding:8px}.size-section th,.size-section td{font-size:10pt;padding:6px}.stitch-diagram{break-inside:avoid;overflow:visible}.stitch-diagram svg{min-width:0}
