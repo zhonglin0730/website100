@@ -81,6 +81,7 @@ OHF-Voice/piper1-gpl 的 `docs/COMMERCIAL_USE.md` 把从零训练、数据为公
 - `CopyFromBox` 直接写到 `D:\workspace\website100` 会被 local-exec root 拒绝；省略目标路径会落到用户主目录。不要再往用户主目录丢压缩包，也不要动 `C:\Users\EDY\talkshelf-phase1.tar.gz` 或 `Downloads\talkshelf-qa`。验收截图必须先复制到 `C:\Users\EDY\Downloads\talkshelf-qa-phase2\`（只复制，不删旧目录），再 `CopyToBox` 到 `/workspace/qa/talkshelf-phase2/`。
 - `check.mjs` 与测试不能再写死「只有两个 published 样例」。全量后应按「published 当且仅当有音频、未配音不生成页面」检查，并继续断言两条样例页仍在。
 - 首页不要把全部跟读卡堆在一页。分类计数 + 分类/语言入口，保留两条原样例入口；目录页再列该组全部已配音卡片。
+- 分类目录页（`/travel/` 等）按英语、日语分节列出，不再把两种语言的卡片混在同一个网格里。跟读页返回分类时带到对应语言锚点。
 - PII 检测里的 `リン` 没有词边界，会误伤「リンク」。日语里需要「链接」时改用 URL 等说法。场景说明是公开页文案，不要写「不要出现某某」这种作者备忘，尤其不要写进「二十年」「N2」「家人」「计费」等禁用词。
 - 查 Windows 端口占用时，避免容易挂起的 WMI 查询，改用 `netstat` / `Get-NetTCPConnection`，并给足超时。重启 4312 时只停该端口上的 TalkShelf 预览，不要杀其他进程。
 

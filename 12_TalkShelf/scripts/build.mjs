@@ -68,7 +68,17 @@ function card(e){
 </a>`;
 }
 function emptyNote(label){
-  return `<div class="empty"><p>「${esc(label)}」这一分类暂时还没有可跟读的页面。</p></div>`;
+  return `<div class="empty"><p>「${esc(label)}」暂时还没有可跟读的页面。</p></div>`;
+}
+function languageSections(list){
+  return Object.entries(langs).map(([lang,langLabel])=>{
+    const items=list.filter(e=>e.language===lang);
+    const body=items.length?`<div class="grid two">${items.map(card).join('')}</div>`:emptyNote(langLabel);
+    return `<section class="catalog-lang" id="${esc(lang)}" aria-labelledby="${esc(lang)}-heading">
+<h2 id="${esc(lang)}-heading">${esc(langLabel)} · ${items.length} 段</h2>
+${body}
+</section>`;
+  }).join('');
 }
 function countBy(pred){
   return published.filter(pred).length;
@@ -124,7 +134,7 @@ ${dirCard('/ja/','Japanese','日语','赴日旅行、职场沟通、就职面试
 </div>
 </section>
 <section class="section">
-<div class="section-head"><div><p class="eyebrow">按场景找</p><h2>四个常用分类。</h2></div><p class="small">每个分类都同时收录英语和日语。</p></div>
+<div class="section-head"><div><p class="eyebrow">按场景找</p><h2>四个常用分类。</h2></div><p class="small">每个分类下英语和日语分开列出。</p></div>
 <div class="grid two">
 ${dirCard('/travel/','Travel','旅行','问路、入住、交通卡、点餐和机场柜台。',countBy(e=>e.category==='travel'))}
 ${dirCard('/workplace/','Workplace','职场','站会、求助、同步故障和礼貌地提出不同意见。',countBy(e=>e.category==='workplace'))}
@@ -155,7 +165,7 @@ for(const [cat,label] of Object.entries(cats)){
     description:'TalkShelf 的'+label+'情景口语分类。',
     route:'/'+cat+'/',
     current:'/'+cat+'/',
-    main:`<div class="wrap"><article class="article"><a class="back" href="/">← 返回首页</a><p class="eyebrow">分类</p><h1>${esc(label)}</h1><p>这一分类目前有 ${list.length} 段可跟读，覆盖英语和日语。</p>${list.length?`<div class="grid two">${list.map(card).join('')}</div>`:emptyNote(label)}</article></div>`
+    main:`<div class="wrap"><article class="article"><a class="back" href="/">← 返回首页</a><p class="eyebrow">分类</p><h1>${esc(label)}</h1><p>这一分类目前有 ${list.length} 段可跟读${list.length?'。下面按英语和日语分开列出':''}。</p>${list.length?`<p class="small"><a href="#en">英语 ${list.filter(e=>e.language==='en').length} 段</a> · <a href="#ja">日语 ${list.filter(e=>e.language==='ja').length} 段</a></p>${languageSections(list)}`:emptyNote(label)}</article></div>`
   });
   await writePage('/'+cat+'/',page);
 }
@@ -188,7 +198,7 @@ for(const e of published){
     jsonLd:jsonName,
     extraHead:'<script type="module" src="/assets/player.mjs"></script>',
     main:`<div class="wrap"><article class="article">
-<a class="back" href="/${e.category}/">← ${esc(cats[e.category])}</a>
+<a class="back" href="/${e.category}/#${e.language}">← ${esc(cats[e.category])}</a>
 <p class="eyebrow">${esc(langs[e.language])} · ${esc(cats[e.category])} · ${esc(e.level)}</p>
 <h1>${esc(e.title_zh)}</h1>
 <p class="lead">${esc(e.title_source)}</p>

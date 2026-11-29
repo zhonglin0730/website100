@@ -51,6 +51,21 @@ for(const slug of ['en-travel-ask-lunch-recommendation','ja-travel-charge-transi
   assert.ok(published.some(e=>e.slug===slug),'Missing protected sample '+slug);
   assert.ok(all.includes(path.join(dist,'listen',slug,'index.html')));
 }
+for(const cat of ['travel','workplace','interview','daily']){
+  const page=path.join(dist,cat,'index.html');
+  const text=await readFile(page,'utf8');
+  const enPos=text.indexOf('id="en"');
+  const jaPos=text.indexOf('id="ja"');
+  assert.ok(enPos>=0 && jaPos>enPos,'English section must come before Japanese on /'+cat+'/');
+  const enChunk=text.slice(enPos,jaPos);
+  const jaChunk=text.slice(jaPos);
+  assert.equal((enChunk.match(/href="\/listen\/ja-/g)||[]).length,0,'Japanese card in English section: /'+cat+'/');
+  assert.equal((jaChunk.match(/href="\/listen\/en-/g)||[]).length,0,'English card in Japanese section: /'+cat+'/');
+  assert.match(enChunk,/href="\/listen\/en-/);
+  assert.match(jaChunk,/href="\/listen\/ja-/);
+}
+const home=await readFile(path.join(dist,'index.html'),'utf8');
+assert.doesNotMatch(home,/每个分类都同时收录英语和日语/);
 const unpublished=catalog.episodes.filter(e=>!e.published);
 for(const episode of unpublished){
   const page=path.join(dist,'listen',episode.slug,'index.html');
