@@ -99,7 +99,7 @@ const home=chrome({
 <div>
 <p class="eyebrow">TalkShelf / 口语架</p>
 <h1>先听一句，<br>再跟着说。</h1>
-<p class="lead">给说中文的成年人准备的情景口语：短独白、中文对照、可替换说法，以及对方可能接的话。英语、日语各 100 段，全部配有可商用授权的跟读音频。</p>
+<p class="lead">给说中文的成年人准备的情景口语：短独白、中文对照、可替换说法，以及对方可能接的话。英语 ${countBy(e=>e.language==='en')} 段、日语 ${countBy(e=>e.language==='ja')} 段，全部配有可商用授权的跟读音频。</p>
 <div class="actions">
 <a class="button" href="/listen/en-travel-ask-lunch-recommendation/">英语：请人推荐午饭</a>
 <a class="button secondary" href="/listen/ja-travel-charge-transit-ic-card/">日语：交通卡充值</a>
@@ -231,7 +231,7 @@ const guide=chrome({
 <li>把替换说法换进去，再读一遍，确认仍然自然。</li>
 </ol>
 <h2>现在能练什么</h2>
-<p>英语和日语各 100 段都已经配音，可以按旅行、职场、面试和日常分类进入。如果还没选过，可以从这两段开始：</p>
+<p>英语 ${countBy(e=>e.language==='en')} 段、日语 ${countBy(e=>e.language==='ja')} 段都已经配音，可以按旅行、职场、面试和日常分类进入。如果还没选过，可以从这两段开始：</p>
 <p><a href="/listen/en-travel-ask-lunch-recommendation/">英语：请人推荐午饭</a> · <a href="/listen/ja-travel-charge-transit-ic-card/">日语：交通卡充值</a></p>
 </article></div>`
 });
