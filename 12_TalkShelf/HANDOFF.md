@@ -87,3 +87,23 @@ OHF-Voice/piper1-gpl 的 `docs/COMMERCIAL_USE.md` 把从零训练、数据为公
 ### 验收
 
 在 Windows 的 `12_TalkShelf` 运行 `npm run verify`。未设 `SITE_URL` 时页面保持 noindex。若 4312 上还在跑旧预览，重新构建并重启该端口上的服务。全量截图（每个对外页的桌面 1440×900 和手机 375×812，超高页面另存 `-full`）放在 `12_TalkShelf/artifacts/qa/`，清单见同目录 QA 文档。
+
+
+## 第三阶段补记（英日各 300：Echo 第 21–25 批）
+
+目录目标改为英语 300 + 日语 300。在已发布的 500 段（英日各 250，commit `7556387`）之上，只入库 Echo 第 21–25 批共 100 段（每批英日各 10）。第 26–30 批即使文件已在 `/workspace/oral-assets/`，这一波也不入库。
+
+- 入口：`scripts/ingest_batches_21_to_25.py`、`scripts/ingest_meta_21_to_25.py`。可重复运行：会先丢掉上一轮 `source: echo-spoken-asset-batches-21-to-25` 的记录，再从原 500 段重写这一波。
+- 前 500 条的文稿、slug、source、音频路径和 MP3 文件都不要改。两个历史 batch-6 来源继续并存，不要重编号或替换。
+- 中性改写要先套本批 `EXTRA_FIXES`，再套 `ingest_batches_6_to_10.py` 里的通用表。否则「杭州→中国」「我叫 Lin→我可以把姓名告诉您」这类宽替换会把更贴切的出发机场、留电话说法冲掉。
+- 配音仍只用 Piper `en_US-ljspeech-medium` 和 Kokoro-82M `jf_alpha`。禁止 Piper 日语 NC 声音、JSUT、Edge TTS、付费 API。日语合成前去掉「汉字（假名）」括号。
+- 本机 TTS 的 Python 依赖放在已忽略的 `tools/venv-tts/`。盒子刷新后若缺包，需要 `g++`、`python3-dev` 才能编译 `mojimoji`。不要在 Windows 上重做 TTS：那边的 Python 3.14 编不过 `misaki` / `mojimoji`。
+- 生成命令：`tools/venv-tts/bin/python scripts/generate-audio.py`。脚本不会覆盖已有 MP3。
+
+### 同步到 Windows 的坑（14–20 批已踩过，继续有效）
+
+- `CopyFromBox` / `CopyToBox` 直接写入 `D:\workspace\website100`（包括 `artifacts/`）常会报 “Path is outside the allowed local-exec root”。先落到 `C:\Users\EDY\Downloads\`，再用 Windows Shell 拷进站点。
+- 单个大约 64MB 以上的压缩包，即使 Windows Shell 还通，也常会 “machine temporarily unreachable”。拆成约 8MB 分卷，在 Windows 上拼接并核对 sha256，再解到 `12_TalkShelf`。
+- 只同步 TalkShelf 入库产物（更新后的 data/scripts/tests/README + 本波新 MP3）。不要动 `01_PrintReady/`、`08_PuzzleCove/`、`.workbuddy-ai/`、`07_StitchShelf/docs/needlepoint-delivery.*`。
+- 不要把 `data/raw/`、`tools/`、`artifacts/`、`dist/` 加入 git。本地预览仍是 `http://127.0.0.1:4312/`；`npm run verify` 会重建 dist，预览应自动刷新。重启 4312 时只停该端口上的 TalkShelf 预览，不要杀其他进程。
+- 验收截图用现有 `scripts/qa-screenshots.mjs` / layout audit，不要为了规避 Chrome 约 16384 的纹理上限去改站点 CSS/HTML。整页截图用 dpr=1，超高页面先分块再用 `tools/ffmpeg` 拼接。本波截图目录：`12_TalkShelf/artifacts/qa-batches-21-to-25/`（已忽略），再同样经 Downloads 拷回盒子 `/workspace/qa/talkshelf-batches-21-to-25/`。目视仍由 Weaver 亲自过，不要在交接里宣布视觉通过。

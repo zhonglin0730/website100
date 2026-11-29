@@ -9,10 +9,10 @@ const catalog=JSON.parse(await readFile(path.join(root,'data/episodes.json'),'ut
 const pii=/(?<![A-Za-z])Lin(?![A-Za-z])|(?<![ァ-ヶ])リン(?![ァ-ヶ])|Hangzhou|杭州|こうしゅう|(?<!\d)2005(?!\d)|(?<!\d)2015(?!\d)|(?<!\d)2020(?!\d)|(?<!\d)2026(?!\d)|twenty years|二十年|tech director|technical director|online finance|payment API|payment service|payment retry|payment callback|支付回调|billing module|billing change|課金|(?<![A-Za-z])N2(?![A-Za-z])|marathon|マラソン|1216|(?<![A-Za-z])(?:ToB|ToG)(?![A-Za-z])|房间号是 502|部屋番号（へやばんごう）は502|(?<![A-Za-z])family(?![A-Za-z])|家族/;
 const slugs=new Set(catalog.episodes.map(e=>e.slug));
 
-test('catalog holds 250 English and 250 Japanese publishable episodes',()=>{
-  assert.equal(catalog.episodes.length,500);
-  assert.equal(catalog.episodes.filter(e=>e.language==='en').length,250);
-  assert.equal(catalog.episodes.filter(e=>e.language==='ja').length,250);
+test('catalog holds 300 English and 300 Japanese publishable episodes',()=>{
+  assert.equal(catalog.episodes.length,600);
+  assert.equal(catalog.episodes.filter(e=>e.language==='en').length,300);
+  assert.equal(catalog.episodes.filter(e=>e.language==='ja').length,300);
 });
 
 test('every published episode has a matching audio file, and unpublished ones do not',async()=>{
