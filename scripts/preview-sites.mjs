@@ -5,7 +5,7 @@ import {sites,root} from './sites.mjs';
 import {handler} from '../02_DeskNest/scripts/serve.mjs';
 
 const servers=[];
-const colours=['#dce7ed','#dfeafa','#e6ddf0','#eee3df','#223c59','#f0dfe5','#d9ece6','#f1d59b','#e1e8d5'];
+const colours=['#dce7ed','#dfeafa','#e6ddf0','#eee3df','#223c59','#f0dfe5','#d9ece6','#f1d59b','#e1e8d5','#f3e6d2'];
 const cards=sites.map(([folder,kind,feature],i)=>{
   const number=Number(folder.slice(0,2)),name=folder.slice(3);
   return '<a class="site" href="http://localhost:'+(5400+number)+'/"><span class="number">'+folder.slice(0,2)+'</span><div class="tile tile-'+i+'">'+name[0]+'</div><p>'+kind+'</p><h2>'+name+'</h2><span>'+feature+'</span><b>打开网站 ↗</b></a>';

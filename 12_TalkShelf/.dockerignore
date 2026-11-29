@@ -1,0 +1,9 @@
+node_modules
+.git
+.tmp
+artifacts
+dist
+.env
+.env.*
+tools
+data/raw

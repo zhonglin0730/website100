@@ -12,7 +12,8 @@ export const sites=[
   ['07_StitchShelf','原创刺绣图案','6 幅图案 · 配色 · 符号图下载'],
   ['08_PuzzleCove','休闲数织','每日轮换 · 唯一解 · 提示与撤销'],
   ['09_TableTonight','桌游选购','发行商资料 · 筛选 · 收藏'],
-  ['10_WindowHerbs','窗台香草指南','光照筛选 · 观察清单']
+  ['10_WindowHerbs','窗台香草指南','光照筛选 · 观察清单'],
+  ['12_TalkShelf','英日情景口语','跟读样例 · 可商用音频']
 ];
 export const root=fileURLToPath(new URL('..',import.meta.url));
 if(process.argv[1]===fileURLToPath(import.meta.url)){
