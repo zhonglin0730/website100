@@ -4,7 +4,7 @@ title: How much PPI do you need to print a photo?
 description: Compare 150, 240 and 300 PPI for a photo print, calculate the pixels each needs, and decide what to check before ordering.
 adPlacement: article-end
 datePublished: '2026-11-10'
-dateModified: '2026-11-10'
+dateModified: '2026-12-12'
 ---
 
 If your print provider asks for 300 PPI, supply enough pixels for **300 pixels per inch at the final printed size**. When there is no stated requirement, compare 300, 240 and 150 PPI as planning references, then judge the intended print and viewing distance. Inspect your particular photo's sharpness at the intended print scale as well.
@@ -35,7 +35,7 @@ A 2400 × 3000 file placed at 8 × 10 inches has 300 PPI on both edges. At 16 ×
 
 Some order forms use “DPI” when asking for image resolution. Clarify whether they mean pixels per printed inch or the printer's physical dot setting. A printer setting such as 1200 DPI does not by itself require a 1200 PPI photo file.
 
-Use the actual exported pixel dimensions in the [PrintReady print size checker](/tools/print-size/). Enter your intended width to see effective PPI and compare the tool's reference sizes. If you need a different aspect ratio, crop in an image editor first and check that exported file.
+Use the actual exported pixel dimensions in the [PrintReady print size checker](/tools/print-size/). Enter your intended width to see effective PPI and compare the tool's reference sizes. For a different shape, choose Frame size and check the shaded edges before saving a JPEG copy.
 
 ## Check the version you will send
 

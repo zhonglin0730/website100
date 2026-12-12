@@ -1,5 +1,5 @@
 // Canvas drawing shared by the readable viewer, PNG export and print tiles.
-export function drawPhotoChart(canvas, pattern, {startX = 0, startY = 0, columns = pattern.width, rows = pattern.height} = {}) {
+export function drawPhotoChart(canvas, pattern, {startX = 0, startY = 0, columns = pattern.width, rows = pattern.height, only = ''} = {}) {
   const cell = 22;
   const margin = 38;
   canvas.width = columns * cell + margin + 14;
@@ -14,6 +14,7 @@ export function drawPhotoChart(canvas, pattern, {startX = 0, startY = 0, columns
   for (let y = 0; y < rows; y++) {
     for (let x = 0; x < columns; x++) {
       const color = pattern.palette[pattern.indices[(startY + y) * pattern.width + startX + x]];
+      if (only && only !== color.symbol) continue;
       context.fillStyle = color.hex;
       context.globalAlpha = 0.18;
       context.fillRect(margin + x * cell, margin + y * cell, cell, cell);
@@ -43,14 +44,16 @@ export function drawPhotoChart(canvas, pattern, {startX = 0, startY = 0, columns
   }
 }
 
-export function photoPng(pattern, sizeText, document) {
+export function photoPng(pattern, sizeText, document, plan) {
   const canvas = document.createElement('canvas');
   drawPhotoChart(canvas, pattern);
   const chart = canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height);
   const chartHeight = canvas.height;
   canvas.width = Math.max(canvas.width, 640);
   const footerScale = Math.min(3, Math.max(1, canvas.width / 900));
-  canvas.height = chartHeight + Math.ceil((110 + pattern.palette.length * 30) * footerScale);
+  const rowHeight = plan ? 48 : 30;
+  const offset = plan ? 44 : 0;
+  canvas.height = chartHeight + Math.ceil((110 + offset + pattern.palette.length * rowHeight) * footerScale);
   const context = canvas.getContext('2d');
   context.fillStyle = '#fff';
   context.fillRect(0, 0, canvas.width, canvas.height);
@@ -61,15 +64,27 @@ export function photoPng(pattern, sizeText, document) {
   context.font = `${14 * footerScale}px Arial, sans-serif`;
   context.fillText(sizeText, 24 * footerScale, chartHeight + 55 * footerScale);
   context.fillText('Every square is one stitch. Transparency becomes white. HEX/RGB colours.', 24 * footerScale, chartHeight + 78 * footerScale);
+  if (plan) {
+    const max = canvas.width - 48 * footerScale;
+    context.fillText(plan.cut, 24 * footerScale, chartHeight + 100 * footerScale, max);
+    context.fillText(plan.note + ' · ' + plan.total + ' skein(s) in total', 24 * footerScale, chartHeight + 122 * footerScale, max);
+  }
   context.lineWidth = footerScale;
   pattern.palette.forEach((color, index) => {
-    const y = chartHeight + (100 + index * 30) * footerScale;
+    const y = chartHeight + (100 + offset + index * rowHeight) * footerScale;
     context.fillStyle = color.hex;
     context.fillRect(24 * footerScale, y, 20 * footerScale, 20 * footerScale);
     context.strokeStyle = '#777';
     context.strokeRect(24 * footerScale, y, 20 * footerScale, 20 * footerScale);
     context.fillStyle = '#262126';
-    context.fillText(`${color.symbol}    ${color.hex}    RGB ${color.rgb.join(', ')}    ${color.count} stitches`, 58 * footerScale, y + 16 * footerScale);
+    const label = !plan && color.code ? '    ' + color.code : '';
+    context.fillText(`${color.symbol}    ${color.hex}    RGB ${color.rgb.join(', ')}    ${color.count} stitches` + label,
+      58 * footerScale, y + 16 * footerScale, canvas.width - 80 * footerScale);
+    if (plan) {
+      const row = plan.rows[index];
+      context.fillText((row.code || 'Unassigned') + '    ' + row.estimate, 58 * footerScale,
+        y + 35 * footerScale, canvas.width - 80 * footerScale);
+    }
   });
   return canvas;
 }

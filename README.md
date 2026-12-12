@@ -4,15 +4,15 @@
 
 | 编号 | 项目 | 当前状态 |
 | --- | --- | --- |
-| 01 | [PrintReady](01_PrintReady/README.md) | 图片打印前检查；已有 VPS 临时预览，正式域名待配置 |
+| 01 | [PrintReady](01_PrintReady/README.md) | 相框裁切与白边、JPEG 导出、打印摘要、KDP 平装封面参考线 |
 | 02 | [DeskNest](02_DeskNest/README.md) | 小空间书桌方案、宽度筛选与清单下载 |
 | 03 | [CarryLight](03_CarryLight/README.md) | 旅行打包清单、洗衣周期计算与本地保存 |
 | 04 | [TypeShelf](04_TypeShelf/README.md) | 6 组字体搭配、实时样张与 CSS 复制 |
 | 05 | [PaperDay](05_PaperDay/README.md) | 6 种免费打印模板、A4 / Letter、SVG 导出 |
 | 06 | [FrameSchool](06_FrameSchool/README.md) | 摄影构图示意、曝光档位实验与入门教程 |
-| 07 | [StitchShelf](07_StitchShelf/README.md) | 6 幅原创刺绣图案、配色、符号图与用布尺寸 |
+| 07 | [StitchShelf](07_StitchShelf/README.md) | 照片转十字绣、自有色卡、备料与分页图纸，另有 6 幅十字绣和 7 幅针绣图案 |
 | 08 | [PuzzleCove](08_PuzzleCove/README.md) | 8 个唯一解数织、每日轮换、撤销、提示与进度保存 |
-| 09 | [TableTonight](09_TableTonight/README.md) | 8 款桌游的组合筛选、发行商资料与收藏短名单 |
+| 09 | [TableTonight](09_TableTonight/README.md) | 32 款桌游筛选、6 个聚会场景、比较与链接分享 |
 | 10 | [WindowHerbs](10_WindowHerbs/README.md) | 6 种香草、光照筛选、养护观察清单 |
 
 第 02–10 站已实现可运行初版，尚未部署到 VPS。全部免费使用；联盟佣金与内容广告是收入方向，真实联盟账号和广告平台尚未接入。选题、商业边界与验收结果见 [第二批交付说明](docs/BATCH_02_10.md)。

@@ -1,6 +1,7 @@
 ---
 import Icon from './Icon.astro';
 import PartnerLinks from './PartnerLinks.astro';
+import { FRAMES } from '../lib/frame';
 ---
 <section class="checker" data-print-checker aria-label="Image print size checker">
   <div class="checker-workspace">
@@ -8,42 +9,108 @@ import PartnerLinks from './PartnerLinks.astro';
     <div class="drop-zone" data-drop-zone>
       <div data-upload-empty class="upload-empty">
         <span class="upload-symbol"><Icon name="upload" size={28} /></span>
-        <h3>A little file. A lot of possibilities.</h3>
-        <p>Drop your image here to get started.</p>
+        <h3>Drop an image here</h3>
+        <p>Check the file you plan to send to the lab.</p>
       </div>
-      <div data-preview hidden class="image-preview"><img data-preview-image hidden alt="Your selected artwork" width="320" height="320" /><span class="preview-label">Your artwork · preview only</span></div>
+      <div id="photo-proof" tabindex="-1" data-preview hidden class="image-preview">
+        <div class="proof-stage" data-stage>
+          <img data-preview-image hidden alt="Your selected artwork" width="320" height="320" />
+          <div data-crop-box hidden></div>
+        </div>
+        <span class="preview-label" data-caption></span>
+        <div data-position hidden>
+          <label for="crop-position" data-axis>Crop position</label>
+          <input type="range" id="crop-position" value="50" min="0" max="100" />
+          <button class="text-button" type="button" data-center>Center</button>
+        </div>
+      </div>
       <input data-file-input class="visually-hidden" id="image-file" type="file" accept="image/png,image/jpeg,.png,.jpg,.jpeg" tabindex="-1" />
       <button data-choose class="button primary" type="button"><Icon name="upload" size={17} /><span data-choose-label>Choose an image</span></button>
       <p class="file-limit">Up to 20 MB · 40 megapixels</p>
+      <button class="text-button mobile-sample" data-mobile-example type="button">Try an example <Icon size={16} /></button>
     </div>
-    <div class="example-row"><span>No image handy?</span><button class="text-button" data-example type="button">Try an example <Icon size={16} /></button></div>
     <div data-file-meta hidden class="file-meta"><div><strong data-file-name></strong><span data-file-dimensions></span></div><button data-reset type="button" class="text-button">Remove</button></div>
     <p class="error-message" data-file-error role="alert" hidden></p>
-    <p class="processing-status" data-status role="status" aria-live="polite"></p>
-    <p class="privacy-note"><Icon name="lock" size={15} /> Your image stays in your browser. Always.</p>
-    <a data-result-jump class="mobile-result-link" href="#print-results" hidden>View your print sizes ↓</a>
+    <p class="processing-status" data-status role="status"></p>
+    <p class="privacy-note"><Icon name="lock" size={15} /> Processed in this tab. No upload.</p>
+    <a data-result-jump class="mobile-result-link" href="#print-results" hidden>Adjust print size ↓</a>
   </div>
   <div class="checker-results">
-    <div class="panel-heading"><span class="step-label">02</span><h2 id="print-results" tabindex="-1">Your print possibilities</h2></div>
+    <div class="panel-heading"><span class="step-label">02</span><h2 id="print-results" tabindex="-1">Print size &amp; crop</h2></div>
     <div data-empty-results class="empty-results">
-      <div class="paper-stack" aria-hidden="true"><span></span><span></span><span><Icon name="crop" size={40} /></span></div>
-      <h3>Find your image’s sweet spot.</h3>
-      <p>Choose an image to see its print sizes and the detail you can expect at your chosen width.</p>
-      <span class="empty-detail">Actual pixels. Useful numbers. No guesswork.</span>
+      <div class="sample-proofs" aria-hidden="true">
+        <div><img src="/hillside.svg" width="120" height="150" alt="" /><span>8 × 10</span></div>
+        <div><img src="/hillside.svg" width="100" height="150" alt="" /><span>4 × 6</span></div>
+      </div>
+      <h3>Same image, different frames.</h3>
+      <p>Compare sizes, move the crop or add white borders to keep the whole picture.</p>
+      <button class="text-button" data-example type="button">Try an example <Icon size={16} /></button>
     </div>
     <div data-results hidden>
-      <div class="result-settings"><label for="print-width">Desired print width</label><fieldset class="unit-toggle"><legend class="visually-hidden">Measurement unit</legend><label><input type="radio" name="unit" value="in" checked /><span>in</span></label><label><input type="radio" name="unit" value="cm" /><span>cm</span></label></fieldset></div>
-      <div class="width-row"><input id="print-width" data-width type="number" inputmode="decimal" min="0.01" max="10000" step="any" value="12" aria-describedby="width-help width-error" /><span data-unit-label>inches</span><span class="ratio-note">Original ratio kept</span></div>
-      <p id="width-help" class="field-hint">Height adjusts to keep your image in proportion.</p>
-      <p id="width-error" class="error-message" data-width-error hidden>Enter a width from 0.01 to 10,000.</p>
-      <div data-calculation>
-        <div class="ppi-result" data-ppi-panel><div><span class="eyebrow">EFFECTIVE RESOLUTION</span><p><strong data-ppi>—</strong><span>PPI</span></p></div><span class="ppi-marker" aria-hidden="true"><Icon name="crop" size={28} /></span></div>
-        <div class="result-explanation"><strong data-ppi-label></strong><p data-ppi-description></p><p class="dimensions-line">Print dimensions: <strong data-print-dimensions></strong></p></div>
+      <div class="result-settings">
+        <div class="mode-pair" role="group" aria-label="Size method">
+          <button type="button" data-mode="frame" aria-pressed="true">Frame size</button>
+          <button type="button" data-mode="original" aria-pressed="false">By width</button>
+        </div>
+        <fieldset class="unit-toggle"><legend class="visually-hidden">Measurement unit</legend>{['in','cm'].map(u=><label><input type="radio" name="unit" value={u} checked={u==='in'} /><span>{u}</span></label>)}</fieldset>
       </div>
-      <div class="reference-table"><h3>Same image, different print sizes</h3><table><thead><tr><th scope="col">Reference</th><th scope="col">Width × height <span data-table-unit>(in)</span></th></tr></thead><tbody data-reference-rows></tbody></table></div>
-      <p class="result-caveat">Pixel density is a guide, not a quality guarantee. The image, material and printer matter too.</p>
+      <div class="preset-row" role="group" aria-label="Frame sizes" data-frames>
+        {FRAMES.map(([w,h],i)=><button type="button" class="preset-btn" data-frame={i}>{w} × {h}</button>)}
+      </div>
+      <div class="preset-row" role="group" aria-label="Width presets" data-widths hidden>
+        {[5,8,11,12,16,24].map(w=><button type="button" class="preset-btn" data-preset-in={w}>{w}″</button>)}
+      </div>
+      <div class="dimensions">
+        <label>Width<input id="print-width" data-width type="number" inputmode="decimal" min="0.01" max="10000" step="any" value="4" aria-describedby="width-error" /></label>
+        <button type="button" class="text-button" data-swap aria-label="Swap frame width and height">⇄</button>
+        <label data-height-label>Height<input data-height type="number" inputmode="decimal" min="0.01" max="10000" step="any" value="6" aria-describedby="width-error" /></label>
+        <span data-unit-label>in</span>
+      </div>
+      <div data-treatment class="mode-pair" role="group" aria-label="Fit on paper">
+        <button type="button" data-fit="fill" aria-pressed="true">Fill &amp; crop</button>
+        <button type="button" data-fit="fit" aria-pressed="false">Fit with borders</button>
+      </div>
+      <div data-width-controls hidden>
+        <input type="range" data-width-slider min="2" max="36" step="0.5" value="12" aria-label="Adjust print width" />
+        <p class="field-hint">Height follows the original proportions.</p>
+      </div>
+      <p id="width-error" class="error-message" data-width-error role="alert" hidden></p>
+      <div data-calculation>
+        <div class="ppi-result" data-ppi-panel>
+          <div class="ppi-top"><p><strong data-ppi>—</strong><span>PPI</span></p><strong data-print-dimensions></strong></div>
+          <div class="ppi-gauge" aria-hidden="true">
+            <div class="ppi-track">
+              <span class="ppi-seg low"></span><span class="ppi-seg mid"></span><span class="ppi-seg high"></span>
+              <span class="ppi-pointer" data-ppi-marker></span>
+            </div>
+            <div class="ppi-scale"><span>0</span><span>150</span><span>300</span><span>360+</span></div>
+          </div>
+          <p data-impact aria-live="polite"></p>
+        </div>
+        <div class="result-explanation"><strong data-ppi-label></strong><p data-ppi-description></p></div>
+        <a class="mobile-result-link" href="#photo-proof" data-return>Review crop ↑</a>
+        <div class="proof-actions">
+          <button class="button primary" data-save type="button">Save print copy</button>
+          <button class="text-button" data-proof type="button">Print summary</button>
+        </div>
+        <p data-save-note class="field-hint"></p>
+        <p data-save-error class="error-message" role="alert" hidden></p>
+      </div>
     </div>
   </div>
+  <section class="comparison" data-compare hidden>
+    <div class="reference-table">
+      <h3>Compare common frames</h3>
+      <p data-recommendation></p>
+      <p>Select a size to preview an edge-to-edge print.</p>
+      <table><thead><tr><th scope="col">Size <span data-frame-unit></span></th><th scope="col">PPI</th><th scope="col">Cropped</th></tr></thead><tbody data-frame-rows></tbody></table>
+    </div>
+    <div class="reference-table"><h3>Keep every pixel</h3>
+      <p>Maximum full-image size at each density.</p>
+      <table><thead><tr><th scope="col">Reference</th><th scope="col">Width × height <span data-table-unit>(in)</span></th></tr></thead><tbody data-reference-rows></tbody></table>
+      <p class="result-caveat">Check focus and compression at full size before ordering. <a href="/guides/low-resolution-warning-photo-print/">Fix a resolution warning</a></p>
+    </div>
+  </section>
   <noscript><p class="error-message">This checker needs JavaScript to read an image locally. The print notes still work without it.</p></noscript>
 </section>
 <PartnerLinks />

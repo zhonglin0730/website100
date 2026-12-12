@@ -3,8 +3,10 @@ layout: ../../layouts/ArticleLayout.astro
 title: KDP cover size, spine width and bleed
 description: Work out a paperback cover from trim size and page count, understand bleed and spine text limits, and find the official template for hardcover.
 datePublished: '2026-11-11'
-dateModified: '2026-11-11'
+dateModified: '2026-12-12'
 ---
+
+Use the SVG planning layer in our calculator to lay out the front, back, spine and bleed for left-to-right paperbacks. Hide this guide before exporting the final cover. It omits barcode and safety areas, so confirm those with the official template.
 
 A paperback cover file includes the back, spine and front, with bleed around the outside. Use the final page count and paper choice in the [KDP spine width and cover size calculator](/tools/kdp-spine-calculator/), then compare with KDP’s official template before uploading.
 
@@ -30,7 +32,7 @@ The calculator displays inches to 3 decimal places and millimetres to 2, using i
 
 ## Check pages before adding spine text
 
-Paperback spine text starts at **79 pages**, or **80 in Cover Creator**. Leave 0.0625 in (1.6 mm) between spine text and each spine edge. Check the official template to see whether the text fits. [Create a Paperback Cover](https://kdp.amazon.com/en_US/help/topic/G201953020)
+KDP’s paperback guide uses both “at least 79” and “more than 79” for spine text. At exactly **79 pages**, verify the official template before placing text. Cover Creator requires **80**. Leave 0.0625 in (1.6 mm) between spine text and each spine edge. Check the official template to see whether the text fits. [Create a Paperback Cover](https://kdp.amazon.com/en_US/help/topic/G201953020)
 
 KDP’s Print Options table lists paperback page ranges for 5 × 8 in and selected international trims. Most listed trims allow 24–828 pages for white paper or premium color, 24–776 for cream, and 72–600 for standard color. At 8.27 × 10.12 in and 8.27 × 11.69 in, white/premium allows 24–780 pages and cream allows 24–730. Standard color allows 72–600 pages at 8.27 × 10.12 in and is unavailable at 8.27 × 11.69 in. [Print Options](https://kdp.amazon.com/en_US/help/topic/G201834180)
 
@@ -38,7 +40,7 @@ KDP’s Print Options table lists paperback page ranges for 5 × 8 in and select
 
 ## Use the official template for hardcover
 
-Hardcover supports 75–550 pages in five trim sizes, with black & white or premium color interiors. [Print Options](https://kdp.amazon.com/en_US/help/topic/G201834180)
+Print Options lists 75–550 pages in five hardcover trim sizes, with black & white or premium color interiors. The official calculator starts at 76. Verify a 75-page manuscript directly with KDP. [Print Options](https://kdp.amazon.com/en_US/help/topic/G201834180)
 
 KDP does not publish the hardcover spine formula — use KDP's official cover calculator. The hardcover help lists a 0.51 in (15 mm) wrap, a 0.635 in (16 mm) text/image inset and a 0.4 in (10 mm) spine hinge. These are the published inch/mm pairs. [Create a Hardcover Cover](https://kdp.amazon.com/en_US/help/topic/GDTKFJPNQCBTMRV6)
 

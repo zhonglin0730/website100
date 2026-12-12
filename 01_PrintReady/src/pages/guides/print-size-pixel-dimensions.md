@@ -4,7 +4,7 @@ title: What pixel dimensions do common print sizes need?
 description: Look up pixel dimensions for 4 × 6 through 16 × 20 inch prints at 240 and 300 PPI, with crop and border calculations.
 adPlacement: article-end
 datePublished: '2026-11-10'
-dateModified: '2026-11-10'
+dateModified: '2026-12-12'
 ---
 
 For an **8 × 10 inch image at 300 PPI, use 2400 × 3000 pixels**. For a 4 × 6, use 1200 × 1800 pixels. Both edges matter, and a different aspect ratio requires a crop or unused space on the paper.
@@ -43,6 +43,6 @@ For edge-to-edge products, use the provider's bleed template and safe area instr
 
 For a calculation with both print edges, use the [numeric cover-crop checker](/guides/low-resolution-warning-photo-print/#resolution-checker). Its planning bands are separate from the [published retail lab minimums](/guides/walgreens-cvs-costco-print-resolution/).
 
-Crop a copy to the chosen ratio, export it, and open that file in the [print size checker](/tools/print-size/). Enter the intended width in the same orientation as the file and confirm the calculated height. The checker preserves the image's existing ratio, so it cannot preview a new frame crop for you.
+Crop a copy to the chosen ratio, export it, and open that file in the [print size checker](/tools/print-size/). Enter the intended width in the same orientation as the file and confirm the calculated height. Choose By width for the original ratio or Frame size to compare the crop and border options.
 
 If you are still choosing a resolution reference, read [how much PPI a photo needs](/guides/photo-print-ppi/) before treating a table entry as a quality target.

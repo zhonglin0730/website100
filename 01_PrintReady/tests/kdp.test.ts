@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { paperbackLayer } from '../src/lib/cover-layer.ts';
 import { readFile } from 'node:fs/promises';
 import { calculateKdpCover, KDP_PAPERS, KDP_TRIMS, type KdpInput, type Paper } from '../src/lib/kdp.ts';
 import { publishedRoutes, tools } from '../src/config/site.ts';
@@ -196,4 +197,10 @@ test('new pages reuse the SEO layout, route list, navigation, home and guide ind
   const controller = await source('src/scripts/kdp-calculator.ts');
   assert.ok(controller.includes("KDP's Print Options table doesn't list a range for this trim"));
   assert.ok(controller.includes("result.pageRangeListed ? 'listed' : 'general'"));
+});
+
+test('paperback guide uses physical units and unrounded spine inside the bleed',()=>{
+  const layout = paperbackLayer(calculateKdpCover({...book,trimWidth:6,trimHeight:9,pages:200,paper:'white'}).paperback!);
+  assert.match(layout,/width="12.7004in" height="9.25in" viewBox="0 0 12700.4 9250"/);
+  assert.match(layout,/x="6125" y="125" width="450.4" height="9000"/);
 });

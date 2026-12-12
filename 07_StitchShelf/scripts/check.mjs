@@ -25,8 +25,8 @@ for(const file of all){
     const href=match[1].replaceAll('&amp;','&');
     if(/^(https?:|mailto:|data:|blob:)/.test(href))continue;
     if(href.startsWith('#')){assert.ok(ids.includes(href.slice(1)),'Missing anchor '+href+' in '+file);continue;}
-    const [pathname,fragment]=href.split('#');
-    let target=path.resolve(pathname.startsWith('/')?dist:path.dirname(file),pathname.replace(/^\//,'').split('?')[0]);
+    const [resource,fragment]=href.split('#'); const pathname=resource.split('?')[0];
+    let target=path.resolve(pathname.startsWith('/')?dist:path.dirname(file),pathname.replace(/^\//,''));
     assert.ok(target.startsWith(dist+path.sep)||target===dist,'Outside-site link');
     if(pathname.endsWith('/'))target=path.join(target,'index.html');
     assert.ok(all.includes(target),'Missing link '+href+' in '+file);

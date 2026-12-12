@@ -5,13 +5,66 @@ import { tools } from '../config/site';
 ---
 <SiteLayout title="Image print size checker & print guides">
   <section class="hero wrap">
-    <div class="hero-copy"><p class="eyebrow"><span class="status-dot"></span> SMALL TOOLS. BETTER PRINT DECISIONS.</p><h1>Make something<br />worth <em>printing.</em></h1><p class="hero-intro">Your ideas deserve a good start. Get to know your image’s size and resolution before it becomes something you can hold.</p><a href="/tools/print-size/" class="button primary">Check your image <Icon /></a><p class="hero-reassurance"><Icon name="lock" size={14} /> Free to use. No account. Nothing uploaded.</p></div>
-    <div class="hero-art" aria-label="Illustration of an example art print with pixel dimensions">
-      <span class="art-note">FROM PIXELS TO PAPER</span>
-      <div class="art-print"><span class="art-tick art-tick-top">2,048 px</span><div class="artwork"><div class="art-sun"></div><div class="art-hill"></div><span>A LITTLE ROOM TO GROW</span></div><div class="print-caption"><span>THE EVERYDAY COLLECTION</span><span>No. 001</span></div></div>
-      <span class="art-tick art-tick-side">2,560 px</span><div class="art-result"><span class="art-result-icon"><Icon name="crop" size={23} /></span><div><strong>6.83 × 8.53 in</strong><span>At 300 PPI · synthetic example</span></div></div>
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="status-dot"></span> PHOTO PRINTS &amp; BOOK COVERS</p>
+      <h1>See what fits<br /><em>before you print.</em></h1>
+      <p class="hero-intro">Preview a photo in six frame sizes, adjust the crop and save a print copy. Publishing a book? Calculate the spine and cover dimensions.</p>
+      <div class="hero-actions">
+        <a href="/tools/print-size/" class="button primary">Check your image <Icon /></a>
+        <a href="/tools/kdp-spine-calculator/" class="button secondary">KDP cover calculator</a>
+      </div>
+      <p class="hero-reassurance"><Icon name="lock" size={14} /> Free to use. No account. Nothing uploaded.</p>
+    </div>
+    <div class="hero-art hero-workbench" aria-label="Example print size on paper">
+      <div class="workbench-top">
+        <span class="art-note">FROM PIXELS TO PAPER</span>
+        <span class="small-label">PNG / JPEG</span>
+      </div>
+      <div class="art-print">
+        <span class="art-tick art-tick-top">2,048 px</span>
+        <img class="artwork" src="/hillside.svg" width="2048" height="2560" alt="A terracotta sun over pine hills" />
+        <div class="print-caption"><span>HILLSIDE</span><span>No. 001</span></div>
+      </div>
+      <span class="art-tick art-tick-side">2,560 px</span>
+      <div class="art-result">
+        <span class="art-result-icon"><Icon name="crop" size={23} /></span>
+        <div><strong>6.83 × 8.53 in</strong><span>At 300 PPI · no crop</span></div>
+      </div>
+      <a href="/tools/print-size/#example" class="workbench-cta">Try this image in a frame <Icon size={15} /></a>
     </div>
   </section>
-  <section class="toolkit wrap" aria-labelledby="toolkit-title"><div class="section-heading"><div><p class="eyebrow">THE TOOLKIT</p><h2 id="toolkit-title">A small check goes a long way.</h2></div><p>Free tools for image prints<br /> and paperback cover planning.</p></div><div class="tool-grid">{tools.map(tool => <article class:list={['tool-card', { 'tool-live': tool.state === 'live' }]}><div class="tool-card-top"><span class="tool-number">{tool.number}</span><span class:list={['tool-state', { available: tool.state === 'live' }]}>{tool.state === 'live' ? 'Ready to use' : 'In the works'}</span></div><h3>{tool.title}</h3><p>{tool.description}</p>{tool.state === 'live' ? <a href={tool.href} class="tool-link">Open tool <Icon /></a> : <span class="tool-planned">Planned for a later release</span>}</article>)}</div><p class="toolkit-guide"><a class="text-link" href="/guides/kdp-cover-size-bleed/">Planning a book cover? Read about KDP trim, spine and bleed <Icon size={18} /></a></p></section>
-  <section class="home-note wrap"><p class="eyebrow">A PRINT NOTE</p><div><h2>300 DPI isn’t the whole picture.</h2><p>A resolution label can’t create pixels. Learn how image dimensions, print size and PPI fit together, with one simple example.</p><a class="text-link" href="/guides/pixels-and-print-size/">Get to know your pixels <Icon size={18} /></a></div><span class="note-symbol" aria-hidden="true">px<br /><span>÷ inches</span></span></section>
+
+  <section class="toolkit wrap" aria-labelledby="toolkit-title">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">THE TOOLKIT</p>
+        <h2 id="toolkit-title">What are you printing?</h2>
+      </div>
+      <a class="text-link" href="/guides/low-resolution-warning-photo-print/#resolution-checker">Check by pixel count instead <Icon size={16} /></a>
+    </div>
+    <div class="tool-grid tool-grid-two">
+      {tools.map(tool => (
+        <article class="tool-card tool-live">
+          <div class="tool-card-top">
+            <span class="tool-number">{tool.number} · {tool.tag}</span>
+            <span class="tool-state available">Ready to use</span>
+          </div>
+          <h3>{tool.title}</h3>
+          <p>{tool.description}</p>
+          <a href={tool.href} class="tool-link">Open tool <Icon /></a>
+        </article>
+      ))}
+    </div>
+    <p class="toolkit-guide"><a class="text-link" href="/guides/kdp-cover-size-bleed/">Planning a book cover? Read about KDP trim, spine and bleed <Icon size={18} /></a></p>
+  </section>
+
+  <section class="home-note wrap">
+    <p class="eyebrow">A PRINT NOTE</p>
+    <div>
+      <h2>Why is the lab cropping my photo?</h2>
+      <p>A phone photo and a 4 × 6 print have different proportions. Compare three frame sizes on one photo and see which edges you can keep.</p>
+      <a class="text-link" href="/guides/photo-crop-or-white-border/">Compare crops and borders <Icon size={18} /></a>
+    </div>
+    <span class="note-symbol" aria-hidden="true">4:3<br /><span>to 3:2</span></span>
+  </section>
 </SiteLayout>

@@ -4,7 +4,7 @@ title: How large can you print a phone photo?
 description: Calculate print sizes from a phone photo's actual dimensions, then account for frame crops, edited copies and export formats.
 adPlacement: article-end
 datePublished: '2026-11-10'
-dateModified: '2026-11-10'
+dateModified: '2026-12-12'
 ---
 
 A phone photo that is **3024 × 4032 pixels can cover 10.08 × 13.44 inches at 300 PPI** while keeping its full 3∶4 shape. That is a calculation for this example file. Your phone's model name or advertised megapixel count cannot tell you the dimensions of a particular edited photo.
@@ -45,7 +45,7 @@ The 8 × 10 crop removes 252 pixels of height, or **252 ÷ 4032 × 100 = 6.25%**
 
 If your copy came from a message or social post, check the [Instagram, WhatsApp and screenshot guide](/guides/instagram-whatsapp-screenshot-print-size/) before relying on the camera's original pixel count.
 
-Crop a copy in your photo editor, export it at full size, and open the export in the [PrintReady print size checker](/tools/print-size/). Enter the intended print width and confirm that the resulting height matches your order. The checker keeps the file's ratio and processes the image locally in your browser.
+Crop a copy in your photo editor, export it at full size, and open the export in the [PrintReady print size checker](/tools/print-size/). Enter the intended print width and confirm that the resulting height matches your order. Choose By width to preserve the ratio or Frame size to move the crop locally.
 
 Use the provider's resolution and file-format instructions to choose a target. For a large or important order, a small test section printed at the final scale can help you judge visible detail. Match any colour or paper choices to the final order as closely as possible.
 

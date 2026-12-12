@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Photo to Cross Stitch Pattern — StitchShelf</title>
-  <meta name="description" content="Turn a PNG or JPEG into a cross-stitch symbol chart in your browser. Choose stitches and colours, check finished size, download a PNG or print chart tiles.">__SEO__
+  <meta name="description" content="Make a free cross-stitch pattern from a photo. Match your own thread palette, estimate floss and fabric, then download the chart or print tiled PDF pages locally.">__SEO__
   <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/site.css">
   <link rel="stylesheet" href="/assets/photo.css">
@@ -17,62 +17,95 @@
   <nav class="nav" aria-label="Main navigation"><a href="/#patterns">Cross-stitch</a><a href="/needlepoint/">Needlepoint</a><a href="/#notes">Stitch notes</a></nav>
 </div></header>
 <main id="main"><div class="wrap">
-  <section class="hero photo-heading">
-    <p class="eyebrow">Your photo, one square at a time</p>
-    <h1>Photo to Cross Stitch Pattern</h1>
-    <p class="lead">Make a symbol chart from a photo, with a colour key and finished size. Your image stays in your browser and is never uploaded.</p>
-    <p class="small"><a href="/guides/photo-to-cross-stitch-tips/">Read the photo-to-pattern tips</a> for simpler photos and more manageable stitching.</p>
+  <section class="photo-heading">
+    <h1>Photo to cross stitch</h1>
+    <p class="lead">Turn a favourite picture into a printable chart with a thread list. Your photo stays in this browser and is never uploaded.</p>
   </section>
   <section class="photo-workspace" aria-label="Photo pattern settings">
-    <form id="photo-form" class="card">
-      <h2>Choose your photo</h2>
+    <form id="photo-form" class="card" autocomplete="off">
+      <h2>Make your pattern</h2>
       <div class="field">
-        <label for="photo-file">PNG or JPEG image</label>
         <div class="photo-file-control">
           <input id="photo-file" class="visually-hidden" type="file" accept="image/png,image/jpeg" aria-describedby="photo-file-name photo-file-help" disabled>
           <label for="photo-file" class="button secondary">Choose photo</label>
-          <span id="photo-file-name" class="photo-file-name" aria-live="polite">No photo chosen</span>
+          <button class="button text" id="photo-sample" type="button" disabled>Try the sample</button>
         </div>
-        <p id="photo-file-help" class="small">Up to 40 MB. Large photos are resized to a working image of at most 1,200 pixels per side before making the grid.</p>
+        <span id="photo-file-name" class="photo-file-name" aria-live="polite">No photo chosen</span>
+        <p id="photo-file-help" class="small">PNG or JPEG up to 40 MB and 64 MP. Transparent areas stitch white.</p>
       </div>
-      <div class="controls photo-fields">
-        <div class="field"><label for="photo-width">Grid width in stitches</label><input id="photo-width" type="number" min="20" max="200" step="1" value="60" required aria-describedby="photo-grid-help"></div>
-        <div class="field"><label for="photo-colors">Maximum colours</label><input id="photo-colors" type="number" min="2" max="30" step="1" value="12" required></div>
-        <div class="field"><label for="photo-count">Stitches per inch</label><select id="photo-count"><option value="11">11-count</option><option value="14" selected>14-count</option><option value="16">16-count</option><option value="18">18-count</option><option value="22">22-count</option><option value="28">28-count</option></select></div>
-      </div>
-      <p id="photo-grid-help" class="small">Height follows the photo’s aspect ratio, rounded to a whole stitch. Maximum 400 rows and 40,000 stitches. Use the effective stitch count when stitching over two threads.</p>
-      <button class="button" type="submit" disabled>Create pattern</button>
-      <p id="photo-status" class="status" role="status">Choose a PNG or JPEG photo to begin. Your image stays in this browser.</p>
       <p id="photo-error" class="error" role="alert" hidden></p>
-      <noscript><p class="noscript">Enable JavaScript to process your photo locally and generate the chart.</p></noscript>
+      <div class="controls photo-fields">
+        <div class="field"><label for="photo-width">Stitches across</label><input id="photo-width" type="number" min="20" max="200" step="1" value="60" required aria-describedby="photo-grid-help"></div>
+        <div class="field"><label for="photo-colors">Max colours</label><input id="photo-colors" type="number" min="2" max="30" step="1" value="12" required></div>
+        <div class="field"><label for="photo-count">Stitches / inch</label><select id="photo-count"><option value="11">11-count</option><option value="14" selected>14-count</option><option value="16">16-count</option><option value="18">18-count</option><option value="22">22-count</option><option value="28">28-count</option></select></div>
+      </div>
+      <p id="photo-grid-help" class="small">20–200 stitches wide · 2–30 colours. Rows follow your photo. Use the effective stitch count per inch.</p>
+      <details id="thread-drawer">
+        <summary>Match my own threads <span class="muted">· optional</span></summary>
+        <div class="field">
+          <label for="thread-map">One thread name and HEX per line</label>
+          <textarea id="thread-map" rows="4" maxlength="18000" spellcheck="false" placeholder="Berry #A04360&#10;Pine #436153&#10;Pearl #FFEDDB" aria-describedby="map-help"></textarea>
+        </div>
+        <p id="map-help" class="small">Use up to 500 swatches from your own collection. Nearest colours merge into one symbol per thread. Leave blank for the photo’s palette.</p>
+      </details>
+      <button class="button" type="submit" disabled>Create pattern</button>
+      <p id="photo-status" class="status" role="status">Choose a photo or try our harbour illustration.</p>
+      <noscript><p class="noscript">Enable JavaScript to make a pattern on this device.</p></noscript>
     </form>
-    <aside class="photo-help">
-      <h2>Start with a simple image</h2>
-      <p>A clear subject, a close crop and a plain background give the small grid more to work with.</p>
-      <p>Every square becomes one full cross. Transparent pixels are blended over white and included in the stitch count.</p>
-      <p>The key gives HEX and RGB colours. Match these to physical thread samples before stitching.</p>
-      <p class="small">Colour reduction is deterministic. Your pattern may use fewer colours than requested when the image has a limited palette.</p>
-    </aside>
+    <figure class="proof">
+      <div class="proof-top"><span id="proof-label" class="eyebrow">Sample · Harbour at dusk</span><button id="photo-toggle" class="button secondary" type="button" hidden>Show original</button></div>
+      <div class="proof-frame">
+        <img id="harbour" width="900" height="660" src="/assets/harbour.svg" alt="Illustrated harbour with a little sailboat, sunset and wildflowers">
+        <canvas id="proof-image" hidden width="1" height="1" role="img" aria-label="Your selected image"></canvas>
+        <canvas id="proof-chart" hidden width="1" height="1" role="img" aria-label="Stitched preview of the generated pattern"></canvas>
+      </div>
+      <figcaption id="proof-caption">See how a picture translates into stitches. Try the same grid with fewer colours to simplify the design.</figcaption>
+    </figure>
   </section>
   <section id="photo-result" class="photo-result section" aria-labelledby="photo-result-heading" hidden>
-    <h2 id="photo-result-heading">Your symbol chart</h2>
+    <h2 id="photo-result-heading" tabindex="-1">Your pattern</h2>
     <p id="photo-summary"></p>
-    <p id="photo-size" class="note" aria-live="polite"></p>
-    <p class="small photo-rounding">Finished design size is rounded to 1 decimal. Add fabric margins for your finishing method before cutting.</p>
-    <div class="chart-thumbnail">
+    <div class="actions photo-export">
+      <a class="button" href="#supplies">Plan materials</a>
+      <a class="button secondary" href="#symbols">Symbol chart</a>
+      <button id="photo-download" class="button secondary" type="button" disabled>Download PNG</button>
+      <button id="photo-print" class="button secondary" type="button" disabled>Print / Save PDF</button>
+    </div>
+    <p id="export-status" role="status" class="small"></p>
+    <div id="photo-print-pages" class="photo-print-pages"></div>
+    <section class="photo-key-section" id="supplies" aria-labelledby="photo-key-heading">
+      <h2 id="photo-key-heading">Fabric &amp; thread list</h2>
+      <div class="controls plan-controls">
+        <div class="field"><label for="photo-margin">Margin per side</label><select id="photo-margin"><option value="1">1 cm</option><option value="2">2 cm</option><option value="3">3 cm</option><option value="4">4 cm</option><option value="5" selected>5 cm</option><option value="6">6 cm</option><option value="7">7 cm</option><option value="8">8 cm</option><option value="9">9 cm</option><option value="10">10 cm</option><option value="12">12 cm</option><option value="15">15 cm</option></select></div>
+        <div class="field"><label for="photo-strands">Strands per cross</label><select id="photo-strands"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div>
+        <div class="field"><label for="photo-extra">Extra floss</label><select id="photo-extra"><option value="0">0%</option><option value="15">15%</option><option value="25" selected>25%</option><option value="35">35%</option><option value="50">50%</option><option value="75">75%</option><option value="100">100%</option></select></div>
+      </div>
+      <div class="note plan" aria-live="polite"><p id="photo-size"></p><strong id="photo-cut"></strong><p id="photo-total"></p></div>
+      <details class="method"><summary>How much thread will I need?</summary>
+        <p>We estimate two diagonals across the front and two straight spans on the back per cross, plus 15 cm for the first pair of tails per colour. This length is multiplied by the strands per cross, then increased by your extra percentage. Allow more for scattered stitches, joins and travel.</p>
+        <p>Lengths count single strands. One 8 m skein of six-strand floss gives 48 m of separated thread. We round skeins up per symbol. Compare real samples and test a small patch. Allow enough fabric for finishing.</p>
+      </details>
+      <div class="list-head">
+        <p class="small">Add your own thread codes after matching each shade by eye. The shopping list combines identical codes. Combined amounts appear beside the first symbol using each code. Download before changing the grid or leaving this page.</p>
+        <button class="button" id="photo-list" type="button">Download supply list</button>
+      </div>
+      <ul id="photo-key" class="photo-key"></ul>
+    </section>
+    <div class="chart-thumbnail" id="symbols">
+      <h2>Your symbol chart</h2>
+      <div class="find-thread field"><label for="photo-find">Find a thread</label><select id="photo-find"></select></div>
+      <p class="small" id="find-status" role="status">Printing and downloads always include every symbol.</p>
       <div class="chart-scroll" tabindex="0" role="region" aria-label="Full-size chart, scroll to follow the grid"><canvas id="photo-chart" width="1" height="1" role="img" aria-label="Generated symbol chart">The generated chart is available as a PNG download and numbered print tiles.</canvas></div>
       <button class="button secondary chart-open" type="button" data-chart-open data-chart-all-sizes aria-haspopup="dialog" aria-controls="chart-viewer" hidden>Open readable chart</button>
     </div>
     <p class="chart-zoom-hint small">Open the readable chart for full-size symbols.</p>
-    <div class="actions photo-export"><button id="photo-download" class="button" type="button" disabled>Download PNG</button><button id="photo-print" class="button secondary" type="button" disabled>Print</button></div>
-    <div id="photo-print-pages" class="photo-print-pages"></div>
-    <section class="photo-key-section" aria-labelledby="photo-key-heading">
-      <h2 id="photo-key-heading">Colour key</h2>
-      <p class="small">Each symbol represents one colour. Stitch counts include white background squares. Screen colours are approximate guides for choosing thread.</p>
-      <ul id="photo-key" class="photo-key"></ul>
-    </section>
+    <div class="actions photo-export"><a href="#supplies">Back to materials</a><a href="#photo-result">Download or print</a></div>
   </section>
-  <section class="section photo-limits"><h2>Check before stitching</h2><p>This tool reduces a photo to a small grid and a limited RGB palette. Fine details, shading and text can disappear. It adds full crosses only.</p><p>Review the chart and try a small sample in your chosen threads. <a href="/guides/photo-to-cross-stitch-tips/">Use the guide</a> to compare grid width, fabric count and finished size.</p></section>
+  <section class="section photo-limits"><h2>Before you stitch</h2>
+    <div class="grid"><div><h3>Crop close</h3><p>Choose a clear subject and crop first. Large pictures are reduced to 1,200 px on the long edge. Fine details may disappear.</p></div>
+    <div><h3>Keep it manageable</h3><p>Every square is a full cross, including white backgrounds. The limit is 400 rows and 40,000 stitches. Similar colours may merge.</p></div>
+    <div><h3>Check the scale</h3><p>Design sizes are rounded to one decimal. Cut sizes round up. <a href="/guides/photo-to-cross-stitch-tips/">Read the photo guide</a> for sizing examples and thread tips.</p></div></div>
+  </section>
 </div></main>
 <dialog class="chart-viewer" id="chart-viewer" data-chart-viewer aria-labelledby="chart-viewer-title" aria-modal="true"><div class="chart-viewer-panel"><div class="chart-viewer-header"><h2 id="chart-viewer-title">Photo symbol chart</h2><button class="button secondary" type="button" data-chart-close aria-label="Close full chart" autofocus>Close chart</button></div><div class="chart-viewer-scroll" tabindex="0" role="region" aria-label="Full-size symbol chart"></div></div></dialog>
 <footer class="site-footer"><div class="wrap footer-inner"><div><a class="brand" href="/">StitchShelf</a><p>Small stitches, a small moment of calm.</p></div><nav class="footer-links" aria-label="Site information"><a href="/needlepoint/">Needlepoint</a><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/disclosure/">Disclosure</a></nav></div></footer>

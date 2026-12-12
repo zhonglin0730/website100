@@ -29,7 +29,9 @@
                          ↓
                  纯 TypeScript 计算
                          ↓
-              PPI / 参考尺寸 / 说明
+              PPI / 裁切位置 / 白边 / 相框建议
+                         ↓
+              可选 JPEG 副本或打印摘要
                          ↓
        可选商家入口（空配置时完全不输出）
 ```
@@ -46,13 +48,15 @@
 | `src/scripts/print-checker.ts` | UI 事件、状态和资源生命周期 |
 | `src/lib/print.ts` | 无 DOM 的单位换算、参考尺寸与 PPI 计算 |
 | `src/lib/image-header.ts` | 文件边界验证；解码前拒绝超限图片 |
-| `src/lib/browser-image.ts` | 原生解码、受限预览与合成样本 |
+| `src/lib/browser-image.ts` | 原生解码、受限预览、示例生成和从原文件导出 JPEG |
+| `src/lib/frame.ts` | 将尺寸、方向、裁切位置转换为预览和导出共用的像素坐标，比较候选相框 |
+| `src/lib/kdp.ts`、`src/lib/cover-layer.ts` | 书脊、全封面规格、边界提示和平装 SVG 参考线 |
 | `src/config` | 站点内容、公开路由与已批准的推荐链接 |
 | `public/_headers` | 静态托管响应头和哈希资源缓存 |
 | `tests` | 公式、格式、损坏文件和尺寸边界回归测试 |
 | `scripts/check-build.mjs` | 站内链接、外部脚本、CSP 兼容性与体积检查 |
 
-不为未来网站群创建 monorepo、抽象工具引擎、统一登录或多租户平台。新增裁切、透明检测时分别增加工具模块，复用真实需要的文件读取与页面壳即可。尚未可用的工具不生成页面、不进入 sitemap。
+不为未来网站群创建 monorepo、抽象工具引擎、统一登录或多租户平台。裁切和白边共用已校验的原文件，只有导出时才重新解码，避免拿缩略图生成印刷文件。尚未可用的工具不生成页面、不进入 sitemap。
 
 ## 性能与隐私约束
 

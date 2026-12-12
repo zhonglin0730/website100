@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="2560" viewBox="0 0 800 1000">
+  <title>A little room to grow — a study in terracotta and pine</title>
+  <defs>
+    <path id="tree" d="M-2 0v-17c-18-5-10-102 2-130 11 28 20 125 2 130V0z"/>
+    <path id="bird" d="M0 0q14-3 21 6 4-12 20-15Q27-2 22 13 14 3 0 0"/>
+    <clipPath id="sun"><circle cx="392" cy="372" r="262"/></clipPath>
+  </defs>
+  <path fill="#f2e5cd" d="M0 0h800v1000H0z"/>
+  <circle cx="392" cy="372" r="262" fill="#d66843"/>
+  <g stroke="#f2b078" stroke-width="3" clip-path="url(#sun)">
+    <path d="M100 420h600M100 434h600M100 449h600M100 466h600M100 486h600M100 510h600"/>
+  </g>
+  <g fill="#293f36">
+    <use href="#bird" x="525" y="202"/><use href="#bird" transform="translate(590 164) scale(.7)"/><use href="#bird" transform="translate(613 226) scale(.5)"/>
+  </g>
+  <path fill="#d69963" d="M0 492Q130 418 340 542T800 433V1000H0Z"/>
+  <path fill="#949874" d="M0 611C230 552 430 634 617 537Q730 478 800 510V1000H0Z"/>
+  <path fill="#57796a" d="M0 520Q175 482 333 613T800 608V1000H0Z"/>
+  <path fill="#e6bd80" d="M800 552C582 543 518 691 175 681Q337 843 800 765Z"/>
+  <g fill="#24483c"><use href="#tree" x="137" y="652"/><use href="#tree" transform="translate(178 662) scale(.75)"/><use href="#tree" transform="translate(112 655) scale(.55)"/><use href="#tree" transform="translate(645 663) scale(.86)"/></g>
+  <path fill="#305648" d="M0 650C210 564 292 763 594 676L800 601V1000H0Z"/>
+  <path fill="#193e36" d="M0 748C270 669 511 821 800 662V1000H0Z"/>
+  <g fill="#fff1d8" text-anchor="middle">
+    <path d="M375 811h50v2h-50z"/>
+    <text x="400" y="894" font-family="Georgia,serif" font-size="33" letter-spacing="5">A LITTLE ROOM TO GROW</text>
+  </g>
+</svg>

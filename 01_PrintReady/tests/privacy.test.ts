@@ -7,7 +7,7 @@ const load = (page: string) => readFile(new URL(`../src/pages/${page}.astro`, im
 test('privacy explains current status, possible advertising cookies, choices and consent', async () => {
   const privacy = await load('privacy');
   for (const text of [
-    'Last updated: 11 November 2026.',
+    'Last updated: 12 December 2026.',
     'PrintReady does not currently show ads, but may in the future display third-party advertising, such as Google AdSense.',
     'Third-party vendors, including Google, may use cookies or similar technologies to serve ads based on your prior visits to this and other websites.',
     'You can opt out of personalised advertising via',

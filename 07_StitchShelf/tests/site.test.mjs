@@ -93,3 +93,26 @@ test('SEO uses a real configured origin, or stays an origin-free noindex preview
   if(origin)assert.ok(robots.includes('Sitemap: '+origin+'/sitemap.xml'));
   else{assert.ok(robots.includes('Disallow: /'));assert.ok(!sitemap.includes('<loc>'));}
 });
+
+test('every share image is local, full size and paired with its public URL and alt text', async () => {
+  const routes=['/', '/photo-to-cross-stitch/', ...needlepointPatterns.map(p => '/needlepoint/'+p.id+'/')];
+  const paths=new Set();
+  for (const route of routes) {
+    const html=await load(route.slice(1)+'index.html');
+    const origin=html.match(/<link rel="canonical" href="(https:\/\/[^/]+)\//)?.[1] || '';
+    const image=html.match(/<meta property="og:image" content="([^"]+)"/)[1];
+    assert.ok(image.startsWith(origin+'/assets/social/'));
+    assert.ok(html.includes('name="twitter:image" content="'+image+'"'));
+    assert.ok(html.includes('name="twitter:card" content="summary_large_image"'));
+    const alt=html.match(/<meta property="og:image:alt" content="([^"]+)"/)[1];
+    assert.ok(html.includes('name="twitter:image:alt" content="'+alt+'"'));
+    assert.ok(html.includes('property="og:image:width" content="1200"'));
+    assert.ok(html.includes('property="og:image:height" content="630"'));
+    paths.add(image);
+    const file=await readFile(new URL('../dist'+image.slice(origin.length), import.meta.url));
+    assert.equal(file.readUInt32BE(0),0x89504e47);
+    assert.equal(file.readUInt32BE(16),1200);
+    assert.equal(file.readUInt32BE(20),630);
+  }
+  assert.equal(paths.size,routes.length);
+});

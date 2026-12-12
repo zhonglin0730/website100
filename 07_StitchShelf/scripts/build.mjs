@@ -20,18 +20,27 @@ const routes=[];
 async function walk(dir,rel=''){
   for(const entry of await readdir(dir,{withFileTypes:true})){
     const next=path.join(rel,entry.name),from=path.join(dir,entry.name),to=path.join(output,next);
+    // These modules generate static HTML and SVGs. Browsers never import them.
+    if(rel==='assets'&&['needlepoint-patterns.mjs','stitch-diagrams.mjs'].includes(entry.name))continue;
     if(entry.isDirectory()){await mkdir(to,{recursive:true});await walk(from,next);continue;}
     if(entry.name.endsWith('.html')){
       const route='/'+next.replaceAll('\\','/').replace(/index\.html$/,'');
       let page=injectNeedlepoint(await readFile(from,'utf8'))
         .replaceAll('<a href="/#notes">Stitch notes</a>','<a href="/photo-to-cross-stitch/">Photo tool</a><a href="/guides/">Stitch notes</a>')
         .replaceAll('<nav class="footer-links" aria-label="Site information"><a href="/needlepoint/">Needlepoint</a>','<nav class="footer-links" aria-label="Site information"><a href="/needlepoint/">Needlepoint</a><a href="/photo-to-cross-stitch/">Photo tool</a><a href="/guides/">Stitch notes</a>');
+      page=page.replace('<a href="'+route+'">','<a href="'+route+'" aria-current="page">');
       const title=page.match(/<title>(.*?)<\/title>/s)?.[1]||config.name;
       const description=page.match(/<meta name="description" content="([^"]*)"/)?.[1]||config.description;
       const headline=page.match(/<h1[^>]*>(.*?)<\/h1>/s)?.[1].replace(/<[^>]+>/g,'').trim()||title;
       const decode=s=>s.replaceAll('&amp;','&').replaceAll('&quot;','"').replaceAll('&#39;',"'");
       const isArticle=route.startsWith('/guides/')&&route!=='/guides/',isPattern=needlepointPatterns.some(p=>route==='/needlepoint/'+p.id+'/'),isPhotoTool=route==='/photo-to-cross-stitch/';
-      const social='<meta property="og:title" content="'+esc(decode(title))+'"><meta property="og:description" content="'+esc(decode(description))+'"><meta property="og:type" content="'+(isArticle?'article':'website')+'">'+(origin?'<meta property="og:url" content="'+esc(origin+route)+'">':'')+'<meta name="twitter:card" content="summary"><meta name="twitter:title" content="'+esc(decode(title))+'"><meta name="twitter:description" content="'+esc(decode(description))+'">';
+      const socialId = isPattern ? route.split('/')[2] : isPhotoTool ? 'photo' : 'collection';
+      const image = esc(origin + '/assets/social/' + socialId + '.png');
+      const alt = isPattern ? esc(decode(headline)) + ' · StitchShelf needlepoint pattern'
+        : isPhotoTool ? 'Cross-stitch preview of a sailboat at sunset'
+          : 'StitchShelf · Illustrated sailboat and flowers at sunset';
+      const share = '<meta property="og:image" content="'+image+'"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png"><meta property="og:image:alt" content="'+alt+'"><meta name="twitter:image" content="'+image+'"><meta name="twitter:image:alt" content="'+alt+'">';
+      const social=share+'<meta property="og:title" content="'+esc(decode(title))+'"><meta property="og:description" content="'+esc(decode(description))+'"><meta property="og:type" content="'+(isArticle?'article':'website')+'">'+(origin?'<meta property="og:url" content="'+esc(origin+route)+'">':'')+'<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="'+esc(decode(title))+'"><meta name="twitter:description" content="'+esc(decode(description))+'">';
       const absolute=r=>origin+r;
       const schema=[];
       if(origin&&entry.name!=='404.html'){

@@ -4,10 +4,8 @@ export const site = {
 };
 
 export const tools = [
-  { title: 'Print size checker', description: 'Find the print size your pixels can support.', href: '/tools/print-size/', state: 'live', number: '01' },
-  { title: 'KDP spine & cover calculator', description: 'Calculate paperback cover dimensions and check page limits.', href: '/tools/kdp-spine-calculator/', state: 'live', number: '02' },
-  { title: 'Crop & ratio preview', description: 'See what fits, and what gets cropped.', state: 'planned', number: '03' },
-  { title: 'Transparency & margins', description: 'Take a closer look at the edges of your PNG.', state: 'planned', number: '04' },
+  { title: 'Print size checker', description: 'Compare six frame sizes, check PPI after cropping and save a full-resolution JPEG copy.', href: '/tools/print-size/', state: 'live', number: '01', tag: 'PHOTO & ART PRINT' },
+  { title: 'KDP spine & cover calculator', description: 'Calculate paperback cover dimensions, spine width, bleed, and check page limits.', href: '/tools/kdp-spine-calculator/', state: 'live', number: '02', tag: 'PAPERBACK PUBLISHING' },
 ] as const;
 
 // Only published routes belong in the sitemap. Planned tools have no public pages.
@@ -21,6 +19,7 @@ export const publishedRoutes = [
   '/guides/photo-print-ppi/',
   '/guides/print-size-pixel-dimensions/',
   '/guides/phone-photo-print-size/',
+  '/guides/photo-crop-or-white-border/',
   '/guides/low-resolution-warning-photo-print/',
   '/guides/walgreens-cvs-costco-print-resolution/',
   '/guides/instagram-whatsapp-screenshot-print-size/',

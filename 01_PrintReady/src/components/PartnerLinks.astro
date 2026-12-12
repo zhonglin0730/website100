@@ -2,7 +2,7 @@
 import { partners } from '../config/partners';
 ---
 {partners.length > 0 && <aside class="partner-note" aria-labelledby="partner-heading">
-  <h2 id="partner-heading">Making your first product?</h2>
+  <h2 id="partner-heading">Where to print your image</h2>
   <p>You can use every tool without visiting a partner. We may earn a commission on qualifying purchases through these links.</p>
   <ul>{partners.map(partner => <li><a href={partner.url} rel="sponsored noopener noreferrer" target="_blank">{partner.name}</a> — {partner.description}</li>)}</ul>
   <a href="/disclosure/">Read our affiliate disclosure</a>

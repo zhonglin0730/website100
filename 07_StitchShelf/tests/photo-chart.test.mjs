@@ -155,3 +155,20 @@ test('the page colour key, PNG and print tile share the merged photo palette', (
   assert.deepEqual(cells.map(call => call.fillStyle), tileColors.map(color => color.hex));
   assert.deepEqual(symbols.map(call => call.text), tileColors.map(color => color.symbol));
 });
+
+test('exported supply lines keep combined codes, cut dimensions and all printed area inside the PNG', () => {
+  const palette = [
+    {...pattern.palette[0], count: 1900, code:'Saffron 2'},
+    {...pattern.palette[0], count: 100, symbol:'B', code:'Saffron 2'}
+  ];
+  const plan = {cut:'Cut 20 cm', note:'2 strands', total:1, rows:[
+    {...palette[0],estimate:'Combined · 45.1 m · 1 skein'},
+    {...palette[1],estimate:'Included with A'}
+  ]};
+  const canvas = photoPng({...pattern,palette},'40 × 50 stitches',{createElement: () => fakeCanvas()},plan);
+  const lines = canvas.calls.text.filter(t => t.y > canvas.calls.copied.height);
+  assert.ok(lines.some(t => t.text === plan.cut));
+  assert.ok(lines.some(t => t.text.includes('Saffron 2') && t.text.includes('Combined')));
+  assert.ok(lines.some(t => t.text.includes('Included with A')));
+  assert.ok(lines.every(t => t.y < canvas.height - 10));
+});

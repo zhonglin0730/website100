@@ -34,11 +34,16 @@ import '../styles/kdp.css';
     </form>
     <noscript><p>This calculator needs JavaScript. The formulas and examples are in the <a href="/guides/kdp-cover-size-bleed/">KDP cover size guide</a>.</p></noscript>
   </div>
-  <div class="checker-results" aria-live="polite" aria-atomic="true">
+  <div class="checker-results" id="cover-results" tabindex="-1" aria-live="polite" aria-atomic="true">
     <div class="panel-heading"><h2>Cover measurements</h2></div>
     <p id="kdp-error" class="error-message" hidden></p>
     <p data-page-status></p>
     <div data-paperback-result hidden>
+      <figure class="cover-proof">
+        <div data-cover-drawing></div>
+        <figcaption class="field-hint">Left-to-right layout · outer band is bleed. Use the official template for safe zones and barcode placement.</figcaption>
+        <a data-guide-layer download="paperback-layout.svg" class="text-link">Download SVG planning layer ↓</a>
+      </figure>
       <dl class="kdp-measurements">
         <div class="kdp-spine"><dt>Spine width</dt><dd><strong data-spine-in></strong> in <span data-spine-mm></span></dd></div>
         <div><dt>Full cover width with bleed</dt><dd data-cover-width></dd></div>

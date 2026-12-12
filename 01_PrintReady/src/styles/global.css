@@ -251,8 +251,6 @@ button:disabled {
   justify-content:center
 }
 .art-note {
-  position:absolute;
-  top:25px;
   font-size:12px;
   letter-spacing:.16em;
   color:var(--muted)
@@ -265,41 +263,7 @@ button:disabled {
   transform:rotate(-7deg);
   box-shadow:5px 14px 23px #47352626
 }
-.artwork {
-  height:266px;
-  background:#e9daca;
-  position:relative;
-  overflow:hidden
-}
-.art-sun {
-  position:absolute;
-  left:32px;
-  top:32px;
-  width:136px;
-  height:136px;
-  border-radius:50%;
-  background:#bd6249
-}
-.art-hill {
-  position:absolute;
-  width:310px;
-  height:200px;
-  background:#304c43;
-  border-radius:45% 60% 0 0;
-  bottom:-100px;
-  left:-45px;
-  transform:rotate(14deg)
-}
-.artwork>span {
-  position:absolute;
-  bottom:17px;
-  left:13px;
-  right:13px;
-  color:#f7f1e8;
-  font-size:12px;
-  font-family:var(--font-serif);
-  letter-spacing:.04em
-}
+.artwork { display:block; width:100%; height:auto }
 .print-caption {
   display:flex;
   flex-wrap:wrap;
@@ -678,7 +642,7 @@ button:disabled {
 }
 @media(min-width:1440px) {
   .hero h1 {
-  font-size:76px
+  font-size:72px
 }
 .hero {
   padding-block:74px 80px
@@ -698,7 +662,7 @@ button:disabled {
   min-height:390px
 }
 .hero h1 {
-  font-size:60px
+  font-size:clamp(44px,5.4vw,60px)
 }
 .footer-credit {
   display:none
@@ -744,7 +708,7 @@ button:disabled {
   padding-block:36px 40px
 }
 .hero h1 {
-  font-size:55px
+  font-size:clamp(34px,12vw,55px)
 }
 .hero-intro {
   font-size:15px;
@@ -766,15 +730,6 @@ button:disabled {
 }
 .art-print {
   width:190px
-}
-.artwork {
-  height:225px
-}
-.art-sun {
-  width:114px;
-  height:114px;
-  left:25px;
-  top:28px
 }
 .art-result {
   position:static;
@@ -893,4 +848,86 @@ button:disabled {
   transition:none!important;
   animation:none!important
 }
+}
+/* 视觉质感与首页工作台升级样式 */
+body {
+  background-color:var(--paper);
+  background-image:radial-gradient(#dcdad0 .75px,transparent .75px);
+  background-size:18px 18px
+}
+.hero-actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  align-items:center
+}
+.button.secondary {
+  background:var(--white);
+  color:var(--ink);
+  border:1px solid var(--line)
+}
+.button.secondary:hover {
+  border-color:var(--green);
+  background:#fafcf9
+}
+.hero-workbench {
+  background:var(--white);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:22px 24px 14px;
+  gap:25px;
+  box-shadow:0 16px 36px rgba(38,52,46,.07)
+}
+.workbench-top {
+  width:100%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:14px
+}
+.workbench-cta {
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  min-height:44px;
+  font-size:14px;
+  font-weight:600;
+  color:var(--green)
+}
+.workbench-cta:hover {
+  text-decoration:underline
+}
+.tool-grid-two {
+  grid-template-columns:repeat(2,minmax(0,1fr))
+}
+.tool-card {
+  box-shadow:0 4px 14px rgba(38,52,46,.04);
+  transition:border-color .15s,box-shadow .15s
+}
+.tool-card.tool-live:hover {
+  border-color:var(--green);
+  box-shadow:0 10px 24px rgba(38,52,46,.08)
+}
+@media(max-width:720px) {
+  .tool-grid-two {
+  grid-template-columns:1fr
+}
+}
+
+@media(max-width:1000px) {
+  .art-print {width:190px}
+  .hero-workbench {padding-inline:16px}
+}
+@media(max-width:520px) {
+  .site-header nav {margin-left:0; width:100%; justify-content:space-between; font-size:14px}
+  .site-header {padding:12px 0 6px}
+  .hero-actions .button {padding-inline:12px;font-size:13px;gap:6px}
+  .hero-intro {margin-block:15px 20px}
+  .hero {padding-top:26px}
+  .hero-copy>.eyebrow {margin-bottom:12px}
+  .hero-workbench {gap:28px}
+}
+@media(max-width:370px) {
+  .workbench-top .small-label {display:none}
+  .art-tick-side {right:6px}
 }

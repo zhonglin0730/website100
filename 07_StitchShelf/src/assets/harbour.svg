@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="900" height="660" viewBox="0 0 900 660">
+  <title>Harbour at dusk, an original StitchShelf sampler</title>
+  <defs>
+    <path id="fir" d="M0 0l-14 42h6l-14 36h9l-18 42h25v20H6v-20h25L13 78h9L8 42h6z"/>
+    <g id="house">
+      <path fill="#fdf0cf" d="M0 0h105v61H0z"/>
+      <path fill="#ffcf90" d="M65 1l20-29 20 29v60H65z"/>
+      <path fill="#ad384d" d="M-8 2l24-35h70L65 2zm92-35h4l26 35h-8z"/>
+      <path fill="#512943" d="M10 16h14v15H10zm27 0h14v15H37zm42 11h13v34H79z"/>
+    </g>
+    <g id="bloom">
+      <path stroke="#7f9152" stroke-width="8" d="M0 0l-10 102m7-52l-23-20M-9 73l25-21"/>
+      <path fill="#ff897a" d="M-25-14l9-6 10 4 6-8 10 7 13 2-5 15L0 11l-19-10z"/>
+      <circle r="7" fill="#ffcf66"/>
+    </g>
+  </defs>
+  <path fill="#f7c4a8" d="M0 0h900v660H0z"/>
+  <circle cx="578" cy="223" r="127" fill="#ffebbc"/>
+  <path fill="#fce2c6" d="M0 88h134l25-20h35l21 13h65l14 11H0zm640 34h54l20-15h35l27 15h124v9H632zM232 175h130l28 11H205z"/>
+  <path fill="#ac6177" d="M0 302V163l78-47 35 35 31-13 92 84 45-36 125 81 27-18 45 14 94-42 88 24 76-47 37 12 98-75 29 3v228H0z"/>
+  <path fill="#71425f" d="M0 202l98-23 90 74 119 19 91 44 82-36 83 13 169-48 37 14 131-55v179H0z"/>
+  <path fill="#e87d7e" d="M0 323h900v337H0z"/>
+  <path fill="#ffcf90" d="M430 328h301l-31 9H447zm61 21h197l-45 11H500zm55 21h112l-24 12H532zm-27 36h170l-46 12H512zm77 43h76l-24 11h-94z"/>
+  <path fill="#934960" d="M0 368h212l49 10H0zm102 38h167l29 9H72zm224 20h132l19 8H298zm417-47h121l36-10H717zm-358 89h190l-36 11H348z"/>
+  <g fill="#3b3549">
+    <path d="M0 249l68 25 71 20 135 9 102 52H0zm900 17l-89 23-51 30-91 15h231z"/>
+    <use xlink:href="#fir" transform="translate(33 80) scale(1.7)"/>
+    <use xlink:href="#fir" transform="translate(105 154) scale(1.2)"/>
+    <use xlink:href="#fir" x="258" y="184"/><use xlink:href="#fir" transform="translate(289 240) scale(.7)"/>
+    <use xlink:href="#fir" x="846" y="190"/><use xlink:href="#fir" x="888" y="151"/>
+    <use xlink:href="#house" x="128" y="247"/>
+    <path d="M282 95l36 8 29-13-27 26zm72-28 22 7 22-11-21 21zm29 56 23 6 22-12-22 22z"/>
+    <path d="M0 400l213 52 174 104 84 2 141-59 139-42 149-68v271H0z"/>
+    <use xlink:href="#fir" transform="translate(792 323) scale(1.2)"/>
+    <use xlink:href="#fir" transform="translate(866 255) scale(1.55)"/>
+    <use xlink:href="#fir" transform="translate(79 255) scale(1.5)"/>
+    <use xlink:href="#fir" transform="translate(185 346) scale(.94)"/>
+    <path d="M329 403h127l-27 22h-80z"/>
+  </g>
+  <path fill="#ffebbc" d="M343 392l54-94v94zm67-57 40 57h-40z"/>
+  <g fill="#7f9152">
+    <use xlink:href="#bloom" x="42" y="475"/><use xlink:href="#bloom" x="118" y="546"/>
+    <use xlink:href="#bloom" x="188" y="507"/><use xlink:href="#bloom" x="185" y="625"/>
+    <use xlink:href="#bloom" x="262" y="564"/><use xlink:href="#bloom" x="357" y="603"/>
+    <use xlink:href="#bloom" x="515" y="607"/><use xlink:href="#bloom" x="664" y="554"/>
+    <use xlink:href="#bloom" x="728" y="494"/><use xlink:href="#bloom" x="779" y="593"/>
+    <use xlink:href="#bloom" x="838" y="518"/><use xlink:href="#bloom" x="875" y="444"/>
+  </g>
+</svg>

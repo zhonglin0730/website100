@@ -1,3 +1,4 @@
+import { paperbackLayer } from '../lib/cover-layer';
 import { calculateKdpCover, type Binding, type Paper } from '../lib/kdp';
 
 const calculator = document.querySelector<HTMLElement>('.kdp-calculator')!;
@@ -41,8 +42,20 @@ function calculate() {
     ? `Page count is within the ${result.pageRangeListed ? 'listed' : 'general'} range.` : '';
   element('[data-paperback-result]').hidden = result.paperback === null;
   element('[data-hardcover-result]').hidden = !hardcover;
+  if (hardcover && Number(input('pages').value) === 75 && result.pageCountValid) {
+    element('[data-page-status]').textContent = 'Print Options lists 75 pages, but the cover template calculator starts at 76. Confirm the final page count with KDP.';
+  }
+  const drawing = element('[data-cover-drawing]');
+  const link = element('[data-guide-layer]') as HTMLAnchorElement;
   const cover = result.paperback;
-  if (!cover) return;
+  if (!cover) {
+    drawing.replaceChildren();
+    link.removeAttribute('href');
+    return;
+  }
+  const svg = paperbackLayer(cover);
+  drawing.replaceChildren(new DOMParser().parseFromString(svg,'image/svg+xml').documentElement);
+  link.href = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
 
   element('[data-spine-in]').textContent = fixed(cover.spineIn, 3);
   element('[data-spine-mm]').textContent = `(${fixed(cover.spineMm, 2)} mm)`;
@@ -51,12 +64,14 @@ function calculate() {
   element('[data-cover-pixels]').textContent = `${cover.pixelWidth} × ${cover.pixelHeight} px`;
   element('[data-front-size]').textContent = `${fixed(trimWidth, 3)} × ${fixed(trimHeight, 3)} in (${fixed(trimWidth * 25.4, 2)} × ${fixed(trimHeight * 25.4, 2)} mm)`;
   element('[data-front-area]').textContent = `${fixed(cover.frontAreaIn2, 2)} in² (${fixed(cover.frontAreaMm2, 2)} mm²)`;
-  element('[data-spine-status]').textContent = result.spineTextAllowed
-    ? 'Spine text is allowed at 79+ pages. Cover Creator requires 80. Keep 0.0625 in (1.6 mm) clear at each spine edge.'
+  element('[data-spine-status]').textContent = Number(input('pages').value) === 79
+    ? 'At 79 pages the KDP guidance differs. Verify the official template before adding spine text. Cover Creator requires 80.'
+    : result.spineTextAllowed
+    ? 'Spine text is allowed at 80+ pages. Cover Creator requires 80. Keep 0.0625 in (1.6 mm) clear at each spine edge.'
     : 'Spine text is not allowed below 79 pages. Cover Creator requires at least 80 pages.';
 }
 
-form.addEventListener('submit', event => { event.preventDefault(); calculate(); });
+form.addEventListener('submit', event => { event.preventDefault(); calculate(); element('#cover-results').focus(); element('#cover-results').scrollIntoView(); });
 form.addEventListener('input', calculate);
 form.addEventListener('change', calculate);
 calculate();

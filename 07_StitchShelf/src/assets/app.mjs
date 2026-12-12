@@ -10,6 +10,6 @@ function render(){
   else document.querySelector('#size-result').textContent='Enter a valid allowance to see the fabric size.';
 }
 document.querySelectorAll('[data-thumb]').forEach(t=>t.innerHTML=motifSvg(patterns.find(p=>p.id===t.dataset.thumb)));
-document.querySelectorAll('[data-pattern]').forEach(b=>b.addEventListener('click',()=>{selected=patterns.find(p=>p.id===b.dataset.pattern);render();status.textContent='Palette suggestions are not manufacturer thread codes.';}));
+document.querySelectorAll('[data-pattern]').forEach(b=>b.addEventListener('click',()=>{selected=patterns.find(p=>p.id===b.dataset.pattern);render();document.querySelector('#hoop').focus();status.textContent='Palette suggestions are not manufacturer thread codes.';}));
 palette.addEventListener('change',render);count.addEventListener('change',render);allowance.addEventListener('input',render);
 document.querySelector('#download-chart').addEventListener('click',()=>{download('stitchshelf-'+selected.id+'-'+palette.value+'.svg',motifSvg(selected,palette.value,true),'image/svg+xml;charset=utf-8');status.textContent='Your symbol chart download is ready. A, B and C match the colour legend.';});render();
